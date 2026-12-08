@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSP Revision</title>
+<meta name="claude:search" content="Opening screen and reading-plan setup for a Satsang Shikshan Pariksha revision app. A handwritten quote fades in over an icon pattern, then a five-step setup asks for name, exam, reading progress, a daily chapter goal and a reminder time, with a settings screen to change them. Phone-first, with light and dark modes and book colours.">
+<meta name="description" content="Revise for Satsang Shikshan Pariksha (SSP).">
+<meta name="theme-color" content="#F6F7F8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SSP Revision">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+  /* Apply the saved theme before first paint to avoid a flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("ssp.theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="splash" class="splash" tabindex="0" aria-label="Opening screen. Tap to continue.">
+    <svg class="bookicon" viewBox="0 0 48 40" aria-hidden="true">
+      <path d="M24 9.5C19.5 5.8 12.8 4.6 4 5.2v27c8.8-.6 15.5.6 20 4.3 4.5-3.7 11.2-4.9 20-4.3v-27c-8.8-.6-15.5.6-20 4.3Z"/>
+      <path d="M24 9.5v27"/>
+    </svg>
+    <div class="quote" role="img" aria-label="The fruit of Satsang Exams is Akshardham. Sadhu Keshavjivandas">
+      <span class="ql q1"></span><span class="ql q2"></span><span class="ql q3"></span>
+    </div>
+    <p class="tap">Tap to continue</p>
+  </section>
+
+  <div id="app" class="shell" hidden>
+    <header class="top">
+      <button id="backBtn" class="iconbtn" type="button" aria-label="Back" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span id="mark" class="mark" aria-hidden="true">SSP</span>
+      <span class="spacer"></span>
+      <nav id="tabbar" class="tabbar" aria-label="Main" hidden>
+        <button type="button" class="tab" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/></svg><span>Dashboard</span></button>
+        <button type="button" class="tab" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6v3a2 2 0 1 0 4 0h1.5v6h-3a2 2 0 1 0 0 4h3v4H15v-3a2 2 0 1 0-4 0v3H3.5v-6h3a2 2 0 1 0 0-4h-3v-7H9Z"/></svg><span>Games</span></button>
+        <button type="button" class="tab" data-tab="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l7-7M16 5h3v3"/></svg><span>Focus</span></button>
+        <button type="button" class="tab" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>Settings</span></button>
+      </nav>
+      <button id="themeToggle" class="theme" type="button" aria-label="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <span class="theme-label">Dark</span>
+      </button>
+      <button id="settingsBtn" class="iconbtn" type="button" aria-label="Settings" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      </button>
+    </header>
+
+    <!-- Setup: one question per screen -->
+    <section id="setup" class="view" hidden>
+      <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+      <p id="stepCount" class="eyebrow"></p>
+      <form id="setupForm" novalidate>
+        <div id="stepBody"></div>
+        <div class="actions" id="stepActions"></div>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="home" class="view" hidden>
+      <h1 id="homeTitle"></h1>
+      <p id="homeExam" class="lede"></p>
+      <div id="signinNudge" class="card nudge" hidden>
+        <p><b>Save your progress</b><br>Your plan is only on this device. Sign in to save your progress and use the full features of the app on any phone, tablet or laptop.</p>
+        <button type="button" class="go" id="nudgeBtn">Sign in or create account</button>
+      </div>
+      <div id="dash"></div>
+    </section>
+
+    <!-- One book: chapter list -->
+    <section id="book" class="view" hidden>
+      <div id="bookBody"></div>
+    </section>
+
+    <!-- One chapter: summary, online book, Brain Dump -->
+    <section id="chapter" class="view" hidden>
+      <div id="chapterBody"></div>
+    </section>
+
+    <!-- Games: The Missing Pieces -->
+    <section id="games" class="view" hidden>
+      <div id="gamesBody"></div>
+    </section>
+
+    <!-- Focus Mode: saved mistakes, practice rounds and improvement -->
+    <section id="focus" class="view" hidden>
+      <div id="focusBody"></div>
+    </section>
+
+    <!-- Sign in / create account -->
+    <section id="auth" class="view" hidden>
+      <h1 id="authTitle">Sign in</h1>
+      <p class="lede">Your reading plan is saved to your account, so you can pick up where you left off on any phone, tablet or laptop.</p>
+      <div id="authBody"></div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="view" hidden>
+      <h1>Settings</h1>
+      <div id="settingsBody"></div>
+    </section>
+
+    <p id="previewNote" class="note center" hidden>Sign-in isn&rsquo;t available here, so your plan is saved on this device only.</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="content/ghanshyam-charitra.js"></script>
+  <script src="content/ghanshyam-charitra-facts.js"></script>
+  <script src="content/ghanshyam-charitra-pieces.js"></script>
+  <script src="content/yogiji-maharaj.js"></script>
+  <script src="content/yogiji-maharaj-facts.js"></script>
+  <script src="content/yogiji-maharaj-pieces.js"></script>
+  <script src="content/kishore-satsang-prarambha.js"></script>
+  <script src="content/kishore-satsang-prarambha-facts.js"></script>
+  <script src="content/kishore-satsang-prarambha-pieces.js"></script>
+  <script src="content/key-dates.js"></script>
+  <script src="content/ghanshyam-charitra-quotes.js"></script>
+  <script src="content/ghanshyam-charitra-recall.js"></script>
+  <script src="content/ghanshyam-charitra-spotfix.js"></script>
+  <script src="content/ghanshyam-charitra-order.js"></script>
+  <script src="content/ghanshyam-charitra-reasons.js"></script>
+  <script src="content/mock-papers.js"></script>
+  <script src="marking.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
