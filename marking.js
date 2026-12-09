@@ -47,6 +47,33 @@
     }
     return m[b.length];
   }
+
+  /* Names from the books (Roshni's rule): one person's or place's name is never a spelling slip of another's,
+     even when they end the same way (-anand, -das, -bhai...). Names = words that are capitalised everywhere
+     they appear in the loaded books (summaries, titles, quotes and people lists). Built once, on first use. */
+  let NAMES = null;
+  function nameSet() {
+    if (NAMES) return NAMES;
+    const cap = new Set(), low = new Set();
+    const add = (txt) => String(txt || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`]/g, "'")
+      .split(/[^A-Za-z']+/).forEach((w) => { w = w.replace(/'s$|'/g, ""); if (w.length < 3) return; (/^[A-Z]/.test(w) ? cap : low).add(w.toLowerCase()); });
+    const C = window.SSP_CONTENT || {};
+    Object.values(C).forEach((b) => (b.chapters || []).forEach((c) => { add(c.title); (c.summary || []).forEach(add); }));
+    (window.SSP_PEOPLE ? Object.values(window.SSP_PEOPLE) : []).forEach((p) => { add(p.n || p.name); (p.a || []).forEach(add); });
+    NAMES = new Set([...cap].filter((w) => !low.has(w)));
+    return NAMES;
+  }
+  /* True when the typed word u is really a different name from the book's word a, not a slip of it. */
+  function nameClash(a, u) {
+    a = strip(a).replace(/[^a-z]/g, ""); u = strip(u).replace(/[^a-z]/g, "");
+    if (!a || !u || a === u) return false;
+    const N = nameSet();
+    if (!N.has(a) && !N.has(u)) return false;
+    if (N.has(a) && N.has(u)) return true;                          // two different names: never the same
+    const name = N.has(a) ? a : u, other = name === a ? u : a, d = lev(name, other);
+    for (const n of N) if (n !== name && Math.abs(n.length - other.length) <= 2 && lev(n, other) <= d) return true;   // as close to another name
+    return false;
+  }
   /* Does the student's word u count as the book's word a? */
   function same(a, u) {
     if (a === u) return true;
@@ -54,11 +81,12 @@
     if (SYN[a] && SYN[a].includes(u)) return true;
     const x = stem(a), y = stem(u);
     if (x === y) return true;
-    if (a.length >= 7 && u.length >= 5 && a.startsWith(u)) return true;      // Rampratap for Rampratapbhai
+    if (a.length >= 7 && u.length >= 5 && a.startsWith(u) && !nameClash(a, u)) return true;      // Rampratap for Rampratapbhai
     if (a.length >= 5 && u.length > a.length && u.startsWith(a)) return true; // forgiveness for forgive
+    if (x[0] !== y[0]) return false;   // a slip never changes the first letter, so Brahmanand is never Ramanand
     const n = Math.min(x.length, y.length);   // judge slips on the word stems, so "played" is never "plates"
     const t = n >= 8 ? 2 : n >= 5 ? 1 : 0;                                    // small spelling slips
-    return t > 0 && lev(x, y) <= t;
+    return t > 0 && lev(x, y) <= t && !nameClash(a, u);
   }
   /* A phrase matches if its words appear in order, close together, in one sentence. */
   const FILLER = new Set(["the", "a", "an", "his", "her", "their", "its"]);
@@ -125,5 +153,5 @@
     const ws = norm(text);
     return names.some((n) => { const nw = norm(n).filter((w) => !["the", "and", "his", "her"].includes(w)); return nw.length && nw.every((w) => ws.some((u) => same(w, u))); });
   }
-  window.SSPMarking = { mark, VERSION, covers, nameMatch };
+  window.SSPMarking = { mark, VERSION, covers, nameMatch, nameClash };
 })();

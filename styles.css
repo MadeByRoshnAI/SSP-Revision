@@ -689,8 +689,6 @@ body.has-tabbar .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
 .mp-chbox.fadein { animation: mpfade .45s ease both; }
 @keyframes mpfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mp-chbox.fadein { animation: none; } }
-.opt.mp-ch.isread { background: color-mix(in srgb, var(--focus, var(--accent)) 10%, transparent); border-color: color-mix(in srgb, var(--focus, var(--accent)) 35%, transparent); }
-.opt.mp-ch.isread:has(input:checked) { background: color-mix(in srgb, var(--focus, var(--accent)) 20%, transparent); border-color: var(--focus, var(--accent)); }
 
 /* ---------- Chapter page: Chapter Summary + Key Dates ---------- */
 .sumcard h2, .datescard h2 { margin: 0 0 12px; font-size: 18px; }
@@ -1216,3 +1214,24 @@ button, .opt, .chopen, .bookrow { -webkit-tap-highlight-color: transparent; }
   #bdPanel:not([hidden]) { animation: none; }
   :is(.go, .ghost, .iconbtn, .theme, .tab, .gamecard, .bookrow, .chopen, .chrow, .opt, .fm-crow, .mk-pastbtn, .mk-chip, .mp-rtab, .fm-tab, .sf-w, .ws-chip, .ws-slot, .od-btn, .mk-rgroup, .infobtn):active { scale: none !important; opacity: .78; }
 }
+/* Mock Test: story order, fill in the blanks */
+.mk-seq { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.mk-seqbtn { width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.mk-seqbtn:hover { border-color: var(--primary); }
+.mk-seqbtn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.mk-seqbtn.on { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+.mk-seqn { flex: 0 0 auto; min-width: 22px; font-weight: 700; color: var(--muted, inherit); }
+.mk-seqt { flex: 1; }
+.mk-seqpos { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: 14px; }
+.mk-seqyou { margin: 12px 0 0; }
+.mk-seqyou .lbl { display: inline; margin: 0 6px 0 0; font-weight: 700; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--primary); text-decoration: underline; cursor: pointer; }
+.mk-blank { line-height: 2.1; }
+.mk-seqnote { margin: 8px 0 0; }
+.mk-blank .mk-bl { display: inline-block; width: 11em; max-width: 60%; margin: 2px 4px; padding: 2px 8px; min-height: 0; height: 2em; vertical-align: baseline; }
+
+/* Prasang headings inside a chapter summary (Sahajanand Charitra) */
+.sumsecs .sumh { margin: 14px 18px 6px; font-size: .95rem; font-weight: 700; color: var(--accent-ink, inherit); }
+.sumsecs .sumh:first-child { margin-top: 0; }
+.sumsecs .sum { padding-bottom: 6px; }
+.sumcard .sumsecs .sumh { margin-left: 0; margin-right: 0; }
