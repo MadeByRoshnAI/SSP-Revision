@@ -32,6 +32,11 @@
       },
       {
         id: "pravesh", name: "Pravesh",
+        // Exam colour from Roshni (2026-12-08 19:56): #008642. Dark mode uses a lighter green so it reads on dark backgrounds.
+        colours: {
+          light: { primary: "#008642", onPrimary: "#FFFFFF", accent: "#008642", accentInk: "#007038", onAccent: "#FFFFFF" },
+          dark:  { primary: "#0F9D55", onPrimary: "#FFFFFF", accent: "#0F9D55", accentInk: "#4CC787", onAccent: "#FFFFFF" }
+        },
         books: [
           b("pravesh", 1, "Nilkanth Charitra"),
           b("pravesh", 2, "Satsang Reader Part 1"),
@@ -41,6 +46,11 @@
       },
       {
         id: "parichay", name: "Parichay",
+        // Exam colour from Roshni (2026-12-09 16:29): #24418F. Dark mode uses a lighter blue so it reads on dark backgrounds.
+        colours: {
+          light: { primary: "#24418F", onPrimary: "#FFFFFF", accent: "#24418F", accentInk: "#24418F", onAccent: "#FFFFFF", tint: "color-mix(in srgb, #2F55C0 15%, #F6F7F8)" },
+          dark:  { primary: "#3A5DB8", onPrimary: "#FFFFFF", accent: "#3A5DB8", accentInk: "#8FA8E8", onAccent: "#FFFFFF", tint: "color-mix(in srgb, #4A6FD0 24%, #111315)" }
+        },
         books: [
           b("parichay", 1, "Sahajanand Charitra"),
           b("parichay", 2, "Satsang Reader 2"),

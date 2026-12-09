@@ -194,19 +194,18 @@ window.SSP_CONTENT["prarambh-2"] = {
       "It was the first time since Bhagwan Swaminarayan that 51 educated youths were initiated together. These sadhus later travelled throughout India and abroad to explain Akshar and Purushottam."
     ]},
     { id: "c28", n: 28, page: 41, title: "Yogiji Maharaj’s Life and Work", summary: [
-      "Yogiji Maharaj toured villages day and night explaining the upasana of Akshar-Purushottam, started many Satsang centres and wrote to satsangis regularly.",
-      "He organized a special train pilgrimage of India twice, in 1953 and 1956. At his request the government built a platform at Chhapaiya railway station named ‘Swaminarayan Chhapaiya’.",
+      "Yogiji Maharaj toured villages day and night explaining the Akshar-Purushottam upasana and started many Satsang centres.",
+      "He organized a special train pilgrimage of India twice, in 1953 and 1956, and at his request a platform at Chhapaiya station was named ‘Swaminarayan Chhapaiya’.",
       "About 10,000 devotees celebrated his 65th birthday on 5 June 1956 (Vaishakh vad 12, V.S. 2012) in Sarangpur.",
-      "He consecrated a hari mandir at Akshar Bhavan, Mumbai on 15 December 1961 (V.S. 2018), and the murtis of Akshar and Purushottam in the three-pinnacled shikharbaddha mandir in Shahibaug, Ahmedabad on 10 May 1962 (Vaishakh sud 7, V.S. 2018).",
-      "He built a mandir in Mahelav, the birthplace of Shastriji Maharaj, with a marble murti of Shastriji Maharaj.",
-      "For Shastriji Maharaj’s birth centenary, at 73 and in delicate health, he visited 82 villages in 38 days. The centenary was celebrated on 6 February 1965 (Vasant Panchami, V.S. 2021) in Atladara with 150,000 devotees.",
+      "He consecrated a hari mandir at Akshar Bhavan, Mumbai on 15 December 1961 (V.S. 2018), and the murtis of Akshar and Purushottam in the shikharbaddha mandir in Shahibaug, Ahmedabad on 10 May 1962 (Vaishakh sud 7, V.S. 2018).",
+      "He built a mandir with a marble murti of Shastriji Maharaj in Mahelav, Shastriji Maharaj’s birthplace.",
+      "For Shastriji Maharaj’s birth centenary, at 73, he visited 82 villages in 38 days. The centenary was celebrated on 6 February 1965 (Vasant Panchami, V.S. 2021) in Atladara with 150,000 devotees.",
       "He established a students’ hostel in Vidyanagar and a gurukul in Gondal.",
-      "In 1967, his 75th birthday (Amrut Mahotsav) was celebrated in Gondal with 200,000 devotees. Amrut Parva was published, and he gave ₹ 25,000 to the Gujarat Government for famine-stricken people.",
+      "In 1967, his 75th birthday (Amrut Mahotsav) was celebrated in Gondal with 200,000 devotees.",
       "He helped build the Gunatitnagar Railway Station in Bhadra, and consecrated the murtis of Dham (Gunatitanand Swami), Dhami (Bhagwan Swaminarayan) and Mukta (Gopalanand Swami) in the Bhadra mandir on 23 April 1969 (Vaishakh sud 6, V.S. 2025).",
-      "He had Vedras re-published, biographies of Shastriji Maharaj and Bhagatji Maharaj prepared, Yagnapurush Smruti and the Harililakalpataru published, and Hindi and English translations of the Vachanamrut started.",
-      "He encouraged reading the Swaminarayan Prakash monthly, started the weekly Swaminarayan Satsang Patrika, and established a school for higher Sanskrit education for sadhus in Mumbai.",
-      "Leaders of many religions respected him, saying, “Yogiji Maharaj belongs to all.” He visited gurudwaras, Jain derasars, churches and other places of worship, and never allowed criticism of others.",
-      "He strictly observed eightfold brahmacharya and the renunciation of wealth, and obeyed even the most minor commands of Bhagwan Swaminarayan."
+      "He had Vedras re-published, biographies of Shastriji Maharaj and Bhagatji Maharaj prepared, Yagnapurush Smruti and the Harililakalpataru published, and Vachanamrut translations started. He encouraged the Swaminarayan Prakash monthly and started the weekly Swaminarayan Satsang Patrika.",
+      "Leaders of many religions said, “Yogiji Maharaj belongs to all.” He never allowed criticism of others.",
+      "He strictly observed eightfold brahmacharya and the renunciation of wealth."
     ]},
     { id: "c29", n: 29, page: 45, title: "Visits to Africa and the UK", summary: [
       "In 1955 (V.S. 2011), Yogiji Maharaj first visited East Africa and Aden (Yemen). He consecrated the murtis in the grand mandir in Mombasa and the sacred footprints of Bhagwan Swaminarayan at the memorial of Shri Maganbhai.",

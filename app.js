@@ -60,6 +60,21 @@
   const book = (id) => books().find((b) => b.id === id) || null;
   const firstBook = () => books()[0] || null;
   const activeBook = () => book(state.currentBookId);
+  /* Chapter summary. Books whose chapters hold several prasangs (e.g. Sahajanand Charitra) give
+     c.sections = [{ t: prasang title, from: first point index }]; the points stay one flat list,
+     so marking and games are unchanged, and each prasang gets a small heading. */
+  function sumHtml(c) {
+    const pts = c.summary || [], secs = (c.sections || []).filter((x) => x.from < pts.length);
+    if (!secs.length) return `<ol class="sum" id="sumList">${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>`;
+    return `<div id="sumList" class="sumsecs">${secs.map((x, i) => {
+      const end = i + 1 < secs.length ? secs[i + 1].from : pts.length;
+      return `<h3 class="sumh">${esc(x.t)}</h3><ol class="sum" start="${x.from + 1}">${pts.slice(x.from, end).map((p) => `<li>${esc(p)}</li>`).join("")}</ol>`;
+    }).join("")}</div>`;
+  }
+  /* Book statuses are kept for every exam, so switching exams and back keeps them.
+     otherIds = ids from other exams' books; inExam = only this exam's ids. */
+  const otherIds = (list) => list.filter((id) => !book(id));
+  const inExam = (list) => list.filter((id) => !!book(id));
 
   /* ---------- Chapters and reading progress ---------- */
   const pad = (n) => String(n).padStart(2, "0");
@@ -96,18 +111,18 @@
     if (done === total && total > 0 && statusOf(b) !== "finished") {
       // Whole book read: mark it Finished and move on to the next book in the reading order.
       state.readingBookIds = state.readingBookIds.filter((x) => x !== b.id);
-      state.finishedBookIds = books().map((x) => x.id).filter((id) => id === b.id || state.finishedBookIds.includes(id));
+      state.finishedBookIds = otherIds(state.finishedBookIds).concat(books().map((x) => x.id).filter((id) => id === b.id || state.finishedBookIds.includes(id)));
       if (state.currentBookId === b.id || !state.currentBookId) {
         const nextBook = books().find((x) => !state.finishedBookIds.includes(x.id));
         state.currentBookId = nextBook ? nextBook.id : null;
         toast("You finished " + b.title + "!" + (nextBook ? " Next up: " + nextBook.title + "." : ""));
       } else toast("You finished " + b.title + "!");
     } else if (done > 0 && statusOf(b) === "not") {
-      state.readingBookIds = books().map((x) => x.id).filter((id) => id === b.id || state.readingBookIds.includes(id));
+      state.readingBookIds = otherIds(state.readingBookIds).concat(books().map((x) => x.id).filter((id) => id === b.id || state.readingBookIds.includes(id)));
       if (!state.currentBookId) state.currentBookId = b.id;
     } else if (done < total && statusOf(b) === "finished") {
       state.finishedBookIds = state.finishedBookIds.filter((x) => x !== b.id);
-      state.readingBookIds = books().map((x) => x.id).filter((id) => id === b.id || state.readingBookIds.includes(id));
+      state.readingBookIds = otherIds(state.readingBookIds).concat(books().map((x) => x.id).filter((id) => id === b.id || state.readingBookIds.includes(id)));
     }
     save();
     applyBook();
@@ -243,7 +258,7 @@
       await uploadLocalAttempts().catch((e) => console.warn("Attempts upload", e));
       await uploadLocalMocks().catch((e) => console.warn("Mocks upload", e));
       await fmSync().catch((e) => console.warn("Mistakes sync", e));
-      if (devicePush() && state.reminder.enabled && "Notification" in window && Notification.permission === "granted") {
+      if (false && devicePush() && state.reminder.enabled && "Notification" in window && Notification.permission === "granted") {   // reminders are off (free plan)
         await cloud.enablePush(deviceId).catch(() => {});
       }
     } catch (e) { console.warn("Sync failed", e); }
@@ -522,14 +537,14 @@
     const s = ["name", "exam", "started"];
     if (state.started === true) {
       s.push("progress");
-      if (state.readingBookIds.length > 1) s.push("focus");
+      if (inExam(state.readingBookIds).length > 1) s.push("focus");
     }
     if (state.started === false) s.push("start");
-    s.push("goal", "reminder");
+    s.push("goal");   // no reminder step: the free Firebase plan can't send notifications
     if (cloud && !account) s.push("account");
     return s;
   }
-  const NUMBERED = { name: 1, exam: 2, started: 3, progress: 3, focus: 3, start: 3, goal: 4, reminder: 5, account: 5 };
+  const NUMBERED = { name: 1, exam: 2, started: 3, progress: 3, focus: 3, start: 3, goal: 4, account: 5 };
 
   /* One book with Finished / Still reading toggles (tap again to unmark). */
   const statusRow = (b, compact) => {
@@ -559,7 +574,8 @@
     (st === "finished" ? state.finishedBookIds : state.readingBookIds).push(id);
   }
   function fixFocus() {
-    if (state.readingBookIds.length === 1) state.currentBookId = state.readingBookIds[0];
+    const rd = inExam(state.readingBookIds);
+    if (rd.length === 1) state.currentBookId = rd[0];
     else state.currentBookId = null;          // several still reading: they choose the focus book next
   }
 
@@ -586,7 +602,7 @@
       html: () => `<fieldset><legend><h1>Which books have you read or started reading?</h1></legend>
         <p class="lede">Mark each book you&rsquo;ve finished or are still reading. Leave the rest unmarked.</p>
         <div class="opts">${books().map((b) => statusRow(b, false)).join("")}</div></fieldset>`,
-      valid: () => state.finishedBookIds.length + state.readingBookIds.length > 0
+      valid: () => inExam(state.finishedBookIds).length + inExam(state.readingBookIds).length > 0
     },
     focus: {
       html: () => `<fieldset><legend><h1>Which book would you like to focus on for your daily reading goal?</h1></legend>
@@ -596,7 +612,7 @@
     start: {
       enter: () => {
         const b = firstBook();
-        state.finishedBookIds = []; state.readingBookIds = [];
+        state.finishedBookIds = otherIds(state.finishedBookIds); state.readingBookIds = otherIds(state.readingBookIds);
         state.currentBookId = b ? b.id : null;
       },
       html: () => {
@@ -641,8 +657,9 @@
     if (def.enter) def.enter();
     applyBook();
     const n = NUMBERED[id];
-    $("stepCount").textContent = "Step " + n + " of 5";
-    $("progressBar").style.width = (n / 5 * 100) + "%";
+    const total = seq.includes("account") ? 5 : 4;
+    $("stepCount").textContent = "Step " + n + " of " + total;
+    $("progressBar").style.width = (n / total * 100) + "%";
     $("stepBody").innerHTML = def.html();
     $("stepBody").dataset.step = id;
     const last = step === seq.length - 1;
@@ -689,7 +706,7 @@
     const body = $("stepBody");
     if (t.name === "exam") {
       if (state.examId !== t.value) {
-        state.examId = t.value; state.finishedBookIds = []; state.readingBookIds = []; state.currentBookId = null;
+        state.examId = t.value; state.currentBookId = null;   // statuses for other exams are kept
       }
       applyBook();
     } else if (t.name === "started") {
@@ -848,7 +865,7 @@
     if (o) { openChapterId = o.dataset.chapter; show("chapter"); return; }
     if (e.target.id !== "focusThis") return;
     state.currentBookId = openBookId;
-    if (!state.readingBookIds.includes(openBookId)) state.readingBookIds = books().map((x) => x.id).filter((id) => id === openBookId || state.readingBookIds.includes(id));
+    if (!state.readingBookIds.includes(openBookId)) state.readingBookIds = otherIds(state.readingBookIds).concat(books().map((x) => x.id).filter((id) => id === openBookId || state.readingBookIds.includes(id)));
     state.started = true;
     save(); applyBook(); renderBook();
     toast("This is now your focus book.");
@@ -952,7 +969,8 @@
       <div class="chtop${dates.length ? " hasdates" : ""}">
       <section class="card sumcard" id="sumCard" aria-labelledby="sumTitle">
         <h2 id="sumTitle">Chapter Summary</h2>
-        <ol class="sum" id="sumList">${c.summary.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
+        ${sumHtml(c)}
+        ${(c.summary || []).length ? "" : `<p class="row-sub">The summary for this chapter is coming soon.</p>`}
         <p class="sumhidden" id="sumHidden" hidden>The summary${dates.length ? " and key dates are" : " is"} hidden while you write, so you can test your memory.
           <button type="button" class="linkbtn" id="sumShow">Show the summary</button></p>
       </section>
@@ -1194,7 +1212,10 @@
     if (t === a) return "exact";
     if (/\d/.test(a)) return "wrong";
     const allowed = a.length <= 3 ? 0 : a.length <= 6 ? 1 : 2;
-    return mpDist(t, a) <= allowed ? "close" : "wrong";
+    if (mpDist(t, a) > allowed) return "wrong";
+    // A different name from the books is never a typo (Roshni's rule), e.g. Ramanand for Brahmanand.
+    const M = window.SSPMarking;
+    return M && M.nameClash && t.split(" ").some((w, i) => M.nameClash(a.split(" ")[i] || a, w)) ? "wrong" : "close";
   }
   // Words of a key point; punctuation stays shown next to the blank.
   function mpTokenise(line) {
@@ -1249,7 +1270,7 @@
     { id: "od", title: "Put It in Order", desc: "Put the events of a chapter in the order they happened.", icon: '<svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 5.5l1.5-1v4M3.8 11.2a1.4 1.4 0 1 1 2.2 1.6L4 14.5h2.5M4 17h2.2l-1.2 1.4a1.2 1.2 0 1 1-1.2 1.6"/></svg>',
       ready: () => odBooks().length > 0, open: () => { od.picked = false; od.cid = null; od.range = null; odShowSetup(); window.scrollTo(0, 0); } },
     { id: "mk", title: "Mock Test", desc: "Practise exam-style questions from across a whole book.", icon: '<svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.5 3.5V8H19M10 12h6M10 15.5h6M10 19h3.5"/></svg>',
-      ready: () => !!mkPaper() && mkPaper().sections.some(mkSecReady), open: () => { mk.choice = null; mkShowSetup(); window.scrollTo(0, 0); } }
+      ready: () => mkAllSecs().some(mkSecReady), open: () => { mk.choice = null; mkShowSetup(); window.scrollTo(0, 0); } }
   ];
   function openGames() {
     mp.from = "games"; mp.screen = "hub";
@@ -1590,7 +1611,7 @@
       const chList = [...new Set(dtEntries(b.id).map((e) => e.n))];
       roundBox = total < 5 ? `<section class="card mp-chbox${fade ? " fadein" : ""}">
         <h2>${esc(b.title)} has ${total} key date${total === 1 ? "" : "s"}</h2>
-        <p class="row-sub">From chapter${chList.length === 1 ? "" : "s"} ${chList.length === 1 ? chList[0] : chList.slice(0, -1).join(", ") + " and " + chList[chList.length - 1]}. You&rsquo;ll learn them all in one short round.</p>
+        <p class="row-sub">From chapter${chList.length === 1 ? "" : "s"} ${chList.length === 1 ? chList[0] : chList.slice(0, -1).join(", ") + " and " + chList[chList.length - 1]}. You&rsquo;ll learn ${total === 1 ? "it" : "them all"} in one short round.</p>
         <button type="button" class="go mp-start" data-dt="start">Learn ${total} key date${total === 1 ? "" : "s"} &rarr;</button>
       </section>` : `<section class="card mp-chbox${fade ? " fadein" : ""}">
         <h2>Choose chapters</h2>
@@ -2399,6 +2420,8 @@
   const OD_MIN = 4;
   const od = { bid: null, picked: false, fade: false, cid: null, range: null, phase: "setup", ev: [], pool: [], order: [], drag: null, suppress: false, res: null };
   const odEvents = (bid, cid) => (((window.SSP_ORDER || {})[bid] || {})[cid] || []);
+  // Events that are step names (e.g. the steps of daily puja) are not statements, so the Mock Test never uses them as tick options.
+  const odTickEvents = (bid, cid) => ((((window.SSP_ORDER_STEPS || {})[bid] || []).includes(cid)) ? [] : odEvents(bid, cid));
   const odBooks = () => books().filter((b) => chaptersOf(b).some((c) => odEvents(b.id, c.id).length >= OD_MIN));
   function odShowSetup() {
     mp.from = "games"; mp.screen = "od"; od.phase = "setup";
@@ -2566,13 +2589,77 @@
   const MK_KEY = "ssp.mocks";
   const mk = { phase: "setup", choice: null, paper: null, groups: [], gi: 0, ans: {}, confirm: false, rec: null, past: null, open: null };
   const mkPaper = () => (window.SSP_PAPERS || {})[state.examId] || null;
+  // An exam's papers: Prarambh has one paper, Pravesh has Paper 1 and Paper 2. Each has its own sections.
+  const mkPapers = () => { const P = mkPaper(); return !P ? [] : P.papers || [{ title: "", sections: P.sections }]; };
+  const mkAllSecs = () => mkPapers().flatMap((p) => p.sections);
+  const mkShloks = (bid) => withCh(bid, (window.SSP_SHLOKS || {})[bid] || []);
+  // Essay topics: chapters with marking facts from the listed books the student has started.
+  const mkEssayPool = (q) => (q.books || []).filter((bid) => book(bid) && bookUnlocked(book(bid))).map((bid) => ({ bid, chs: mkFactChs(bid) })).filter((x) => x.chs.length);
+  function mkEssayOpts(q) {
+    const pool = dtShuffle(mkEssayPool(q)), out = [];
+    for (let k = 0; out.length < q.choose && k < q.choose * 4; k++) { const b = pool[k % pool.length]; if (!b) break;
+      const c = dtShuffle(b.chs.filter((c) => !out.some((o) => o.id === c.id && o.bid === b.bid)))[0]; if (c) out.push({ ...c, bid: b.bid, btitle: book(b.bid).title }); }
+    return out;
+  }
   const mkQuotes = (bid) => withCh(bid, ((window.SSP_QUOTES || {})[bid] || []).filter((q) => q.k && q.w));
   const mkRecall = (bid) => withCh(bid, (window.SSP_RECALL || {})[bid] || []);
   const mkReasons = (bid) => withCh(bid, (window.SSP_REASONS || {})[bid] || []);
   const mkSpot = (bid) => withCh(bid, (window.SSP_SPOTFIX || {})[bid] || []);
   const mkFactChs = (bid) => { const b = book(bid), F = (window.SSP_FACTS || {})[bid] || {}; return b ? chaptersOf(b).filter((c) => F[c.id] && c.summary && c.summary.length) : []; };
   const mkTickChs = (bid) => { const b = book(bid); if (!b) return []; const S = mkSpot(bid);
-    return chaptersOf(b).filter((c) => S.filter((x) => x.c === c.id).length + odEvents(bid, c.id).length >= 4 && S.some((x) => x.c === c.id)); };
+    return chaptersOf(b).filter((c) => S.filter((x) => x.c === c.id).length + odTickEvents(bid, c.id).length >= 4 && S.some((x) => x.c === c.id)); };
+  const mkVerses = (bid) => withCh(bid, (window.SSP_VERSES || {})[bid] || []);
+  const mkVato = (bid) => withCh(bid, (window.SSP_VATO || {})[bid] || []);
+  // Story-order questions use a chapter's Spot & Fix sentences, which are listed in book order.
+  const mkSeqChs = (bid) => { const b = book(bid); if (!b) return []; const S = mkSpot(bid); return chaptersOf(b).filter((c) => S.filter((x) => x.c === c.id).length >= 7); };
+  const mkRight = (s) => s.replace(/\[([^\]|]+)\|[^\]]*\]/g, "$1"), mkWrong = (s) => s.replace(/\[([^\]|]+)\|([^\]|]+)[^\]]*\]/g, "$2");
+  function mkSeqOpts(bid, c) {
+    const S = mkSpot(bid).filter((x) => x.c === c.id), all = S.map((_, i) => i);
+    const idx = dtShuffle(all).slice(0, 6).sort((x, y) => x - y);
+    const opts = idx.map((i, k) => ({ t: mkRight(S[i].s), ok: true, o: k }));
+    dtShuffle(all.filter((i) => !idx.includes(i))).concat(dtShuffle(idx)).slice(0, 6)
+      .forEach((i) => opts.push({ t: mkWrong(S[i].s), ok: false, right: mkRight(S[i].s) }));
+    return dtShuffle(opts);
+  }
+  // Fill in the blanks: one sentence of a key point, with up to two of its Missing Pieces details blanked.
+  const mkBlankMemo = {};
+  function mkBlanks(bid) {
+    if (mkBlankMemo[bid]) return mkBlankMemo[bid];
+    const b = book(bid), PC = (window.SSP_PIECES || {})[bid] || {}; if (!b) return [];
+    const out = [];
+    chaptersOf(b).forEach((c) => (c.summary || []).forEach((pt, p) => {
+      const ps = (PC[c.id] || []).filter((x) => x.p === p && x.answer && x.answer.split(/\s+/).length <= 4);
+      String(pt).split(/(?<=[.!?])\s+(?=[A-Z])/).forEach((sen) => {
+        const n = sen.split(/\s+/).length; if (n < 8 || n > 32 || !/^[A-Z]/.test(sen) || (sen.match(/“/g) || []).length !== (sen.match(/”/g) || []).length) return;
+        const ans = [];
+        ps.forEach((x) => { const i = sen.indexOf(x.answer); if (i < 0 || ans.length >= 2) return;
+          if (ans.some((y) => i < y.i + y.a.length && i + x.answer.length > y.i)) return;
+          if (!/\w/.test(sen.charAt(i - 1) + sen.charAt(i + x.answer.length)) ) ans.push({ i, a: x.answer, acc: x.accept || [] }); });
+        if (!ans.length) return;
+        ans.sort((u, v) => u.i - v.i);
+        const parts = []; let k = 0; ans.forEach((x) => { parts.push(sen.slice(k, x.i)); k = x.i + x.a.length; }); parts.push(sen.slice(k));
+        out.push({ c: c.id, parts, ans: ans.map((x) => ({ a: x.a, acc: x.acc })), s: sen });
+      });
+    }));
+    return (mkBlankMemo[bid] = withCh(bid, out));
+  }
+  // How much of a verse or vat was written, in order: words found in order / words in the book's text.
+  // Small spelling slips in a word are forgiven (Roshni: slightly off is okay).
+  const mkWords = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\((2|prabhu|vale)\)/g, " ").replace(/[^a-z0-9]+/g, " ").split(" ").filter(Boolean);
+  function mkOverlap(typed, target) {
+    const a = mkWords(typed), b = mkWords(target); if (!b.length) return 0;
+    const eq = (x, y) => x === y || (x[0] === y[0] && mpDist(x, y) <= (y.length >= 7 ? 2 : y.length >= 4 ? 1 : 0));
+    let prev = new Array(b.length + 1).fill(0);
+    for (let i = 1; i <= a.length; i++) { const cur = [0]; for (let j = 1; j <= b.length; j++) cur[j] = eq(a[i - 1], b[j - 1]) ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]); prev = cur; }
+    return prev[b.length] / b.length;
+  }
+  // A verse question shows the first and last three words; the answer is checked on the words between.
+  function mkVerseSplit(x) {
+    const toks = x.v.join(" ").replace(/…$/, "").split(/\s+/);
+    if (toks.length < 20) return { start: toks.slice(0, 3).join(" ").replace(/[,;]$/, ""), end: "", mid: toks.slice(3).join(" ") };   // short verse: only its opening words are shown
+    return { start: toks.slice(0, 3).join(" "), end: toks.slice(-3).join(" "), mid: toks.slice(3, -3).join(" ") };
+  }
+  const mkVatSplit = (x) => { const toks = x.v.split(/\s+/); return { start: toks.slice(0, 4).join(" "), rest: toks.slice(4).join(" ") }; };
   // Pick n items spread across the book: one from each part of the book, avoiding chapters already used.
   function mkSpread(items, n, used) {
     if (items.length < n) return null;
@@ -2596,19 +2683,33 @@
     points: { label: "Five main points", ok: (bid, q) => mkFactChs(bid).length >= q.choose,
       make: (bid, q, used) => [{ kind: "points", opts: mkSpread(mkFactChs(bid), q.choose, used), max: q.marks }] },
     tick: { label: "Tick the correct options", ok: (bid, q) => mkTickChs(bid).length >= q.n,
-      make: (bid, q, used) => mkSpread(mkTickChs(bid), q.n, used).map((c) => ({ kind: "tick", c, max: q.each, opts: mkTickOpts(bid, c) })) }
+      make: (bid, q, used) => mkSpread(mkTickChs(bid), q.n, used).map((c) => ({ kind: "tick", c, max: q.each, opts: mkTickOpts(bid, c) })) },
+    seq: { label: "Six sentences in story order", ok: (bid) => mkSeqChs(bid).length >= 1,
+      make: (bid, q, used) => mkSpread(mkSeqChs(bid), 1, used).map((c) => ({ kind: "seq", c, max: q.marks, opts: mkSeqOpts(bid, c) })) },
+    note: { label: "Short note", ok: (bid, q) => mkFactChs(bid).length >= q.choose,
+      make: (bid, q, used) => [{ kind: "note", opts: mkSpread(mkFactChs(bid), q.choose, used), max: q.marks }] },
+    blanks: { label: "Fill in the blanks", ok: (bid, q) => mkBlanks(bid).length >= q.n, make: (bid, q, used) => mkSpread(mkBlanks(bid), q.n, used).map((x) => ({ kind: "blanks", x, max: q.each })) },
+    verse: { label: "Complete the verse", ok: (bid, q) => mkVerses(bid).length >= q.n - (q.tr || 0) && mkShloks(bid).length >= (q.tr || 0),
+      make: (bid, q) => { const vs = dtShuffle(mkVerses(bid)).slice(0, q.n - (q.tr || 0)).sort((a, b) => a.n - b.n), first = (x) => x.v[0];
+        const sh = dtShuffle(mkShloks(bid).filter((x) => !vs.some((v) => first(v) === first(x)))).slice(0, q.tr || 0);
+        return vs.map((x) => ({ kind: "verse", x, max: q.each, sp: mkVerseSplit(x) })).concat(sh.map((x) => ({ kind: "shlok", x, max: q.each }))); } },
+    vat: { label: "Complete the Swamini Vat", ok: (bid) => mkVato(bid).length >= 1,
+      make: (bid, q) => [dtShuffle(mkVato(bid))[0]].map((x) => ({ kind: "vat", x, max: q.marks, sp: mkVatSplit(x) })) },
+    essay: { label: "Essay", ok: (bid, q) => mkEssayPool(q).reduce((a, x) => a + x.chs.length, 0) >= q.choose,
+      make: (bid, q) => [{ kind: "essay", opts: mkEssayOpts(q), max: q.marks }] }
   };
   // Four statements about a chapter: sentences from Spot & Fix shown as printed or with their swaps, topped up with true events.
   function mkTickOpts(bid, c) {
-    const S = dtShuffle(mkSpot(bid).filter((x) => x.c === c.id)).slice(0, 3);
+    const S = dtShuffle(mkSpot(bid).filter((x) => x.c === c.id)).slice(0, odTickEvents(bid, c.id).length ? 3 : 4);
     const opts = S.map((x, k) => { const wrong = k === 0 || Math.random() < 0.5;
       return { t: x.s.replace(/\[([^\]|]+)\|([^\]|]+)[^\]]*\]/g, wrong ? "$2" : "$1"), ok: !wrong, right: x.s.replace(/\[([^\]|]+)\|[^\]]*\]/g, "$1") }; });
-    dtShuffle(odEvents(bid, c.id)).forEach((e) => { if (opts.length < 4) opts.push({ t: e + ".", ok: true }); });
+    dtShuffle(odTickEvents(bid, c.id)).forEach((e) => { if (opts.length < 4) opts.push({ t: e + ".", ok: true }); });
     return dtShuffle(opts);
   }
-  const mkSecReady = (s) => !!book(s.book) && s.qs.every((q) => MK_TYPES[q.type] && MK_TYPES[q.type].ok(s.book, q));
+  const mkSecReady = (s) => (!s.book || !!book(s.book)) && s.qs.every((q) => MK_TYPES[q.type] && MK_TYPES[q.type].ok(s.book, q));
   const mkQMax = (q) => q.marks || q.n * q.each;
   const mkSecMax = (s) => s.qs.reduce((a, q) => a + mkQMax(q), 0);
+  const mkSecOpen = (s) => s.book ? bookUnlocked(book(s.book)) : mkSecReady(s);   // an essay section is open once a listed book is started
   function mkBuild(secs) {
     const groups = []; let qn = 0;
     secs.forEach((s) => { const used = new Set();
@@ -2642,13 +2743,14 @@
       <span class="opt-text"><span class="title">${title}</span><span class="row-sub">${ok ? sub : why}</span></span></label>`;
     let body = `<section class="card"><p class="row-sub">Mock Test papers for your exam are coming soon.</p></section>`;
     if (P) {
-      const secs = P.sections, all = secs.every(mkSecReady), allOpen = secs.every((s) => bookUnlocked(book(s.book))), tot = secs.reduce((a, s) => a + mkSecMax(s), 0);
-      const pick = mkChoiceSecs();
+      const papers = mkPapers(), two = papers.length > 1, pick = mkChoiceSecs();
+      const bookSecs = papers.flatMap((p, pi) => p.sections.map((s, si) => ({ s, id: `b${pi}.${si}`, p })).filter((x) => x.s.book));
       body = `<section class="card mp-bookbox"><h2>Book mock</h2><p class="row-sub mk-sub">One book&rsquo;s section of the paper.</p>
-          <div class="opts compact">${secs.map((s, i) => { const lk = !bookUnlocked(book(s.book));
-            return opt("b" + i, esc(book(s.book) ? book(s.book).title : s.title), `${s.qs.length} questions &middot; ${mkSecMax(s)} marks`, !lk && mkSecReady(s), lk ? LOCK_SVG + LOCKED_MSG : NOQ_MSG, lk); }).join("")}</div></section>
-        <section class="card mp-chbox"><h2>Full mock</h2><p class="row-sub mk-sub">Every book, in the paper&rsquo;s order.</p>
-          <div class="opts compact">${opt("full", esc(P.title) + ": full paper", `${secs.length} sections &middot; ${secs.reduce((a, s) => a + s.qs.length, 0)} questions &middot; ${tot} marks`, all && allOpen, !allOpen ? LOCK_SVG + "Start reading every book to unlock." : NOQ_MSG, !allOpen)}</div></section>
+          <div class="opts compact">${bookSecs.map(({ s, id, p }) => { const lk = !bookUnlocked(book(s.book));
+            return opt(id, esc(book(s.book) ? book(s.book).title : s.title), `${two ? esc(p.title) + " &middot; " : ""}${s.qs.length} questions &middot; ${mkSecMax(s)} marks`, !lk && mkSecReady(s), lk ? LOCK_SVG + LOCKED_MSG : NOQ_MSG, lk); }).join("")}</div></section>
+        <section class="card mp-chbox"><h2>Full mock</h2><p class="row-sub mk-sub">${two ? "A whole paper, every section in the paper&rsquo;s order." : "Every book, in the paper&rsquo;s order."}</p>
+          <div class="opts compact">${papers.map((p, pi) => { const secs = p.sections, allOpen = secs.every(mkSecOpen), tot = secs.reduce((a, s) => a + mkSecMax(s), 0);
+            return opt("full" + pi, esc(two ? p.title : P.title) + ": full paper", `${secs.length} sections &middot; ${secs.reduce((a, s) => a + s.qs.length, 0)} questions &middot; ${tot} marks`, secs.every(mkSecReady) && allOpen, !allOpen ? LOCK_SVG + (two ? "Start reading every book in this paper to unlock." : "Start reading every book to unlock.") : NOQ_MSG, !allOpen); }).join("")}</div></section>
         ${pick ? `<section class="card mp-chbox fadein mk-outline"><h2>This paper</h2>
           ${pick.map((s) => `<p class="mp-grp">${esc(s.title)} <span class="mk-m">${mkSecMax(s)} marks</span></p><ol class="mk-olist">${s.qs.map((q) => `<li><span>${MK_TYPES[q.type].label}</span><span class="mk-m">${mkQMax(q)}</span></li>`).join("")}</ol>`).join("")}
           <p class="row-sub mk-rules">No timer. Move between questions and change your answers as often as you like. Your marks and feedback appear once you submit the whole mock.</p>
@@ -2665,16 +2767,17 @@
         : `<p class="row-sub">Your submitted mocks will appear here${mkCloud() ? ", on every device you sign in on" : ". Sign in to keep them across your devices"}.</p>`; });
   }
   function mkChoiceSecs() {
-    const P = mkPaper(); if (!P || !mk.choice) return null;
-    const open = (s) => mkSecReady(s) && bookUnlocked(book(s.book));
-    if (mk.choice === "full") return P.sections.every(open) ? P.sections : null;
-    const s = P.sections[+mk.choice.slice(1)]; return s && open(s) ? [s] : null;
+    const papers = mkPapers(); if (!papers.length || !mk.choice) return null;
+    const open = (s) => mkSecReady(s) && mkSecOpen(s);
+    if (mk.choice.startsWith("full")) { const p = papers[+mk.choice.slice(4)]; return p && p.sections.every(open) ? p.sections : null; }
+    const [pi, si] = mk.choice.slice(1).split(".").map(Number), p = papers[pi], s = p && p.sections[si]; return s && s.book && open(s) ? [s] : null;
   }
   const mkFmt = (n) => (Math.round(n * 2) / 2).toString();
   function mkStart() {
     const secs = mkChoiceSecs(); if (!secs) return;
     const P = mkPaper();
-    mk.paper = { title: mk.choice === "full" ? P.title + ": full mock" : book(secs[0].book).title + " mock", kind: mk.choice === "full" ? "full" : "book", secs };
+    const full = mk.choice.startsWith("full"), pt = full && mkPapers().length > 1 ? " " + mkPapers()[+mk.choice.slice(4)].title : "";
+    mk.paper = { title: full ? P.title + pt + ": full mock" : book(secs[0].book).title + " mock", kind: full ? "full" : "book", secs };
     mk.groups = mkBuild(secs); mk.gi = 0; mk.ans = {}; mk.phase = "test"; mk.confirm = false;
     mkShowGroup(0);
   }
@@ -2684,6 +2787,10 @@
     if (it.kind === "who") { const n = a ? ["s", "l", "w"].filter((k) => (a[k] || "").trim()).length : 0; return n === 3 ? "full" : n ? "some" : ""; }
     if (it.kind === "points") { const n = a ? (a.lines || []).filter((x) => x && x.trim()).length : 0; return a && a.pick && n === 5 ? "full" : a && (a.pick || n) ? "some" : ""; }
     if (it.kind === "tick") return a && a.length ? "full" : "";
+    if (it.kind === "seq") return a && a.length === 6 ? "full" : a && a.length ? "some" : "";
+    if (it.kind === "note" || it.kind === "essay") return a && a.pick && (a.t || "").trim() ? "full" : a && (a.pick || (a.t || "").trim()) ? "some" : "";
+    if (it.kind === "blanks") { const n = a ? it.x.ans.filter((_, k) => (a[k] || "").trim()).length : 0; return n === it.x.ans.length ? "full" : n ? "some" : ""; }
+    if (it.kind === "vat") { const n = a ? ["v", "x"].filter((k) => (a[k] || "").trim()).length : 0; return n === 2 ? "full" : n ? "some" : ""; }
     if (it.kind === "rewrite") return a && a.trim() && a.trim() !== it.x.s.replace(/\[([^\]|]+)\|([^\]|]+)[^\]]*\]/g, "$2") ? "full" : "";
     return a && a.trim() ? "full" : "";
   }
@@ -2711,6 +2818,33 @@
       return `<div class="mk-item"><div class="opts compact mk-choose">${it.opts.map((c, j) => `<label class="opt"><input type="radio" name="mkPts${it.id}" data-mk-pick="${it.id}" value="${esc(c.id)}"${v.pick === c.id ? " checked" : ""}><span class="dot" aria-hidden="true"></span><span class="opt-text"><span class="title">${j + 1}. ${esc(c.title)}</span></span></label>`).join("")}</div>
         ${[0, 1, 2, 3, 4].map((j) => `<label class="mk-line"><span class="mk-n">${j + 1}.</span><textarea class="qr-in mk-in" rows="2" data-mk-in="${it.id}" data-line="${j}" aria-label="Point ${j + 1}">${esc(lines[j] || "")}</textarea></label>`).join("")}
         <p class="mk-m mk-mr">${mkFmt(it.max)} marks</p></div>`; }
+    if (it.kind === "seq") { const sel = a || [];
+      return `<div class="mk-item" id="mkit-${it.id}"><p class="mk-q"><span><strong>Topic: ${esc(it.c.title)}</strong></span>${mk1}</p>
+        <p class="row-sub">Tap the six correct sentences in story order. Tap a chosen sentence again to take it out.</p>
+        <ol class="mk-seq">${it.opts.map((o, j) => { const pos = sel.indexOf(j);
+          return `<li><button type="button" class="mk-seqbtn${pos >= 0 ? " on" : ""}" data-mk="seq" data-id="${it.id}" data-j="${j}" aria-pressed="${pos >= 0}"><span class="mk-seqn">${j + 1}</span><span class="mk-seqt">${esc(o.t)}</span>${pos >= 0 ? `<span class="mk-seqpos" aria-label="Position ${pos + 1}">${pos + 1}</span>` : ""}</button></li>`; }).join("")}</ol>
+        <p class="mk-seqyou"><span class="lbl">Your order</span> ${sel.length ? sel.map((j) => j + 1).join(" &rarr; ") : "<em>None chosen yet</em>"} <span class="row-sub">(${sel.length} of 6)</span>${sel.length ? ` <button type="button" class="linkish" data-mk="seqclear" data-id="${it.id}">Clear</button>` : ""}</p>
+        <p class="row-sub mk-seqnote">3 marks if all six sentences are correct, and 3 more if they are also in the right order.</p></div>`; }
+    if (it.kind === "note") { const v = a || {};
+      return `<div class="mk-item"><div class="opts compact mk-choose">${it.opts.map((c, j) => `<label class="opt"><input type="radio" name="mkNote${it.id}" data-mk-pick="${it.id}" value="${esc(c.id)}"${v.pick === c.id ? " checked" : ""}><span class="dot" aria-hidden="true"></span><span class="opt-text"><span class="title">${j + 1}. ${esc(c.title)}</span></span></label>`).join("")}</div>
+        <label><span class="lbl">Your short note</span><textarea class="qr-in mk-in" rows="10" data-mk-in="${it.id}" data-f="t">${esc(v.t || "")}</textarea></label>
+        <p class="mk-m mk-mr">${mkFmt(it.max)} marks</p></div>`; }
+    if (it.kind === "essay") { const v = a || {};
+      return `<div class="mk-item"><div class="opts compact mk-choose">${it.opts.map((c, j) => `<label class="opt"><input type="radio" name="mkEssay${it.id}" data-mk-pick="${it.id}" value="${esc(c.bid + "/" + c.id)}"${v.pick === c.bid + "/" + c.id ? " checked" : ""}><span class="dot" aria-hidden="true"></span><span class="opt-text"><span class="title">${j + 1}. ${esc(c.title)}</span><span class="row-sub">${esc(c.btitle)}</span></span></label>`).join("")}</div>
+        <label><span class="lbl">Your essay</span><textarea class="qr-in mk-in" rows="16" data-mk-in="${it.id}" data-f="t">${esc(v.t || "")}</textarea></label>
+        <p class="mk-m mk-mr">${mkFmt(it.max)} marks</p></div>`; }
+    if (it.kind === "shlok") { const tk = it.x.v.join(" ").split(/\s+/);
+      return `<div class="mk-item"><p class="mk-q">${num}<span>Translate the shlok: <strong>${esc(tk.slice(0, 3).join(" "))} &hellip; ${esc(tk.slice(-1)[0].replace(/[.;,]$/, ""))}</strong></span>${mk1}</p>
+        <label><span class="lbl">Its meaning in your own words</span><textarea class="qr-in mk-in" rows="4" data-mk-in="${it.id}">${esc(a || "")}</textarea></label></div>`; }
+    if (it.kind === "blanks") { const v = a || {};
+      return `<div class="mk-item"><p class="mk-q">${num}<span class="mk-blank">${x.parts.map((t, k) => esc(t) + (k < x.ans.length ? `<input class="qr-in mk-in mk-bl" data-mk-in="${it.id}" data-f="${k}" value="${esc(v[k] || "")}" aria-label="Blank ${k + 1}" autocomplete="off" spellcheck="false">` : "")).join("")}</span>${mk1}</p></div>`; }
+    if (it.kind === "verse")
+      return `<div class="mk-item"><p class="mk-q">${num}<span><strong>${esc(it.sp.start)} &hellip;${it.sp.end ? " " + esc(it.sp.end) : ""}</strong></span>${mk1}</p>
+        <label><span class="lbl">Write the missing words</span><textarea class="qr-in mk-in" rows="5" data-mk-in="${it.id}" spellcheck="false">${esc(a || "")}</textarea></label></div>`;
+    if (it.kind === "vat") { const v = a || {};
+      return `<div class="mk-item"><p class="mk-q"><span><strong>&lsquo;${esc(it.sp.start)}&hellip;&rsquo;</strong></span>${mk1}</p>
+        <label><span class="lbl">Complete the Swamini Vat (2 marks)</span><textarea class="qr-in mk-in" rows="4" data-mk-in="${it.id}" data-f="v" spellcheck="false">${esc(v.v || "")}</textarea></label>
+        <label><span class="lbl">Explanatory note (${mkFmt(it.max - 2)} marks)</span><textarea class="qr-in mk-in" rows="10" data-mk-in="${it.id}" data-f="x">${esc(v.x || "")}</textarea></label></div>`; }
     return "";
   }
   function mkTop() {
@@ -2736,7 +2870,7 @@
     mk.gi = -1;
     const left = mk.groups.reduce((a, g) => a + g.items.filter((it) => mkState(it) !== "full").length, 0);
     const preview = (it) => { const a = mk.ans[it.id]; const st = mkState(it);
-      const t = it.kind === "who" ? (a ? [a.s, a.l].filter(Boolean).join(" to ") : "") : it.kind === "tick" ? (a && a.length ? `${a.length} ticked` : "") : it.kind === "points" ? (a && a.pick ? (mk.groups.flatMap((g) => g.items).find((y) => y.id === it.id).opts.find((c) => c.id === a.pick) || {}).title + `: ${(a.lines || []).filter((x) => x && x.trim()).length} of 5 points` : "") : (st ? a : "");
+      const t = it.kind === "who" ? (a ? [a.s, a.l].filter(Boolean).join(" to ") : "") : it.kind === "tick" ? (a && a.length ? `${a.length} ticked` : "") : it.kind === "points" ? (a && a.pick ? (mk.groups.flatMap((g) => g.items).find((y) => y.id === it.id).opts.find((c) => c.id === a.pick) || {}).title + `: ${(a.lines || []).filter((x) => x && x.trim()).length} of 5 points` : "") : it.kind === "seq" ? (a && a.length ? a.map((j) => j + 1).join(" → ") : "") : it.kind === "note" || it.kind === "essay" ? (a ? (a.t || "") : "") : it.kind === "blanks" ? (a ? Object.values(a).filter(Boolean).join(" · ") : "") : it.kind === "vat" ? (a ? (a.v || a.x || "") : "") : (st ? a : "");
       return `<li class="${st || "none"}"><span class="mk-rn">${it.id}</span><span class="mk-rv">${st ? esc(String(t).slice(0, 90)) : "Not answered"}${st === "some" ? " <em>(not finished)</em>" : ""}</span></li>`; };
     $("gamesBody").innerHTML = `${mkTop()}${mkNav()}
       <section class="card mk-card g-enter"><h2>Review your answers</h2>
@@ -2773,6 +2907,41 @@
       const sc = Math.min(it.max, r.correct + r.partly / 2);
       return { prompt: c.title, answer: (v.lines || []).filter((x) => x && x.trim()).map((x, j) => `${j + 1}. ${x.trim()}`).join("\n"), mark: Math.round(sc * 2) / 2, max: it.max,
         fb: [`Key points covered: ${r.correct} fully, ${r.partly} partly, out of ${r.total} in the chapter (5 needed for full marks).`, ...r.points.filter((p) => p.wrong.length).flatMap((p) => p.wrong)], model: c.summary.join("\n") }; }
+    const r2 = (n) => Math.round(n * 2) / 2;
+    if (it.kind === "seq") { const sel = a || [], o = it.opts, setOk = sel.length === 6 && sel.every((j) => o[j].ok), ordOk = setOk && sel.every((j, k) => o[j].o === k);
+      const right = o.filter((z) => z.ok).sort((p, q) => p.o - q.o);
+      return { prompt: "Topic: " + it.c.title, answer: sel.map((j, k) => `${k + 1}. ${o[j].t}`).join("\n"), mark: (setOk ? it.max / 2 : 0) + (ordOk ? it.max / 2 : 0), max: it.max,
+        fb: [`${setOk ? "✓" : "✗"} The six correct sentences${setOk ? "" : sel.length === 6 ? ": not all of your six are correct" : `: you chose ${sel.length} of 6`}`,
+          `${ordOk ? "✓" : "✗"} Story order${setOk && !ordOk ? ": right sentences, wrong order" : ""}`,
+          ...sel.filter((j) => !o[j].ok).map((j) => `Wrong detail: “${o[j].t}” (Book: ${o[j].right})`)],
+        model: right.map((z, k) => `${k + 1}. ${z.t}`).join("\n") }; }
+    if (it.kind === "note") { const v = a || {}, c = it.opts.find((z) => z.id === v.pick), text = (v.t || "").trim();
+      if (!c || !text) return { prompt: it.opts.map((z) => z.title).join(" / "), answer: text, mark: 0, max: it.max, fb: [c ? "Not answered" : "Choose one topic and write your note"], model: it.opts.map((z) => z.title + ":\n" + z.summary.join("\n")).join("\n\n") };
+      const bid = mk.groups.find((g) => g.items.includes(it)).bid, r = M.mark(text, c.summary, window.SSP_FACTS[bid][c.id]);
+      return { prompt: c.title, answer: text, mark: r2(Math.min(it.max, it.max * (r.correct + r.partly / 2) / r.total)), max: it.max,
+        fb: [`Key points covered: ${r.correct} fully and ${r.partly} partly, out of ${r.total}.`, ...r.points.filter((p) => p.wrong.length).flatMap((p) => p.wrong)], model: c.summary.join("\n") }; }
+    if (it.kind === "blanks") { const v = a || {}, x = it.x;
+      const res = x.ans.map((z, k) => { const t = (v[k] || "").trim(); return { z, t, ok: !!t && [z.a, ...z.acc].some((w) => mpMatch(t, w) !== "wrong") }; });
+      const got = res.filter((r) => r.ok).length;
+      return { prompt: x.parts.map((t, k) => t + (k < x.ans.length ? "______" : "")).join(""), answer: res.map((r) => r.t || "-").join(" · "), mark: r2(it.max * got / res.length), max: it.max,
+        fb: res.map((r) => `${r.ok ? "✓" : "✗"} ${r.z.a}`), model: x.s }; }
+    if (it.kind === "verse") { const t = (a || "").trim(), r = t ? mkOverlap(t, it.sp.mid) : 0;
+      return { prompt: it.sp.start + " …" + (it.sp.end ? " " + it.sp.end : "") + " (" + it.x.t + ")", answer: t, mark: r >= 0.85 ? it.max : r >= 0.5 ? it.max / 2 : 0, max: it.max,
+        fb: t ? [`About ${Math.round(r * 100)}% of the missing words were right and in order.${r < 0.85 ? " Full marks need about 85%; small spelling slips are fine." : ""}`] : ["Not answered"], model: it.x.v.join("\n") }; }
+    if (it.kind === "shlok") { const t = (a || "").trim(), x = it.x, got = t ? x.p.filter((p) => M.covers(t, [p.k])) : [];
+      return { prompt: "Translate the shlok: " + x.v.join(" ") + " (" + x.t + ")", answer: t, mark: r2(it.max * got.length / x.p.length), max: it.max,
+        fb: t ? [`${got.length} of ${x.p.length} parts of the meaning.`, ...x.p.filter((p) => !got.includes(p)).map((p) => "You didn’t mention: " + p.l)] : ["Not answered"], model: x.m }; }
+    if (it.kind === "essay") { const v = a || {}, c = it.opts.find((z) => z.bid + "/" + z.id === v.pick), text = (v.t || "").trim();
+      if (!c || !text) return { prompt: it.opts.map((z) => z.title).join(" / "), answer: text, mark: 0, max: it.max, fb: [c ? "Not answered" : "Choose one topic and write your essay"], model: it.opts.map((z) => z.title + " (" + z.btitle + "):\n" + z.summary.join("\n")).join("\n\n") };
+      const r = M.mark(text, c.summary, window.SSP_FACTS[c.bid][c.id]);
+      return { prompt: c.title + " (" + c.btitle + ")", answer: text, mark: r2(Math.min(it.max, it.max * (r.correct + r.partly / 2) / r.total)), max: it.max,
+        fb: [`Key points from the chapter covered: ${r.correct} fully and ${r.partly} partly, out of ${r.total}.`, "Only the book’s points are checked. In the exam your own thoughts, examples and how well the essay reads also count.", ...r.points.filter((p) => p.wrong.length).flatMap((p) => p.wrong)], model: c.summary.join("\n") }; }
+    if (it.kind === "vat") { const v = a || {}, x = it.x, tv = (v.v || "").trim(), tx = (v.x || "").trim();
+      const r = tv ? mkOverlap(tv, it.sp.rest) : 0, cm = r >= 0.85 ? 2 : r >= 0.5 ? 1 : 0;
+      const got = tx ? x.p.filter((p) => M.covers(tx, [p.k])) : [], miss = x.p.filter((p) => !got.includes(p)), em = r2((it.max - 2) * got.length / x.p.length);
+      return { prompt: "‘" + it.sp.start + "…’ (" + x.ref + ")", answer: (tv ? "Vat: " + tv : "") + (tx ? (tv ? "\n" : "") + "Note: " + tx : ""), mark: cm + em, max: it.max,
+        fb: [tv ? `Vat: about ${Math.round(r * 100)}% of the words right and in order (${cm} of 2).` : "Vat: not answered", tx ? `Note: ${got.length} of ${x.p.length} main points (${mkFmt(em)} of ${it.max - 2}).` : "Note: not answered", ...miss.map((p) => "You didn’t mention: " + p.l)],
+        model: x.v + "\n\nMeaning: " + x.m + "\n\n" + x.x }; }
     return { prompt: "", answer: "", mark: 0, max: it.max, fb: [], model: "" };
   }
   async function mkSubmit() {
@@ -2782,7 +2951,7 @@
       items.push({ g: g.g, gt: g.q.text, sec: g.sec, id: it.id, prompt: r.prompt, answer: r.answer, mark: r.mark, max: r.max, fb: r.fb, model: r.model });
       secs[g.sec] = secs[g.sec] || { title: g.sec, score: 0, max: 0 }; secs[g.sec].score += r.mark; secs[g.sec].max += r.max; }));
     const total = items.reduce((a, x) => a + x.mark, 0), max = items.reduce((a, x) => a + x.max, 0);
-    const rec = { kind: mk.paper.kind, title: mk.paper.title, examId: state.examId, bookIds: mk.paper.secs.map((s) => s.book), total, max,
+    const rec = { kind: mk.paper.kind, title: mk.paper.title, examId: state.examId, bookIds: [...new Set(mk.paper.secs.flatMap((s) => s.book ? [s.book] : (s.qs[0].books || [])))].slice(0, 5), total, max,
       sections: Object.values(secs), items, paperVersion: mkPaper().version || 1 };
     mk.phase = "done";
     $("gamesBody").innerHTML = `<section class="card mk-card"><p class="row-sub">Marking&hellip;</p></section>`;
@@ -2847,6 +3016,15 @@
     const t = e.target.closest("[data-mk]");
     if (!t || mp.screen !== "mk") return;
     const a = t.dataset.mk;
+    if ((a === "seq" || a === "seqclear") && mk.phase === "test") {
+      const id = t.dataset.id, it = mk.groups.flatMap((g) => g.items).find((x) => x.id === id); if (!it) return;
+      let sel = (mk.ans[id] || []).slice();
+      if (a === "seqclear") sel = []; else { const j = +t.dataset.j, p = sel.indexOf(j); if (p >= 0) sel.splice(p, 1); else if (sel.length < 6) sel.push(j); }
+      mk.ans[id] = sel;
+      const g = mk.groups[mk.gi], el = document.getElementById("mkit-" + id);
+      if (el && g) { el.outerHTML = mkItemHtml(g, it, g.items.indexOf(it)); const nb = document.querySelector(`#mkit-${CSS.escape(id)} [data-j="${t.dataset.j}"]`); if (nb) nb.focus(); }
+      mkRefreshNav(); return;
+    }
     if (a === "start") mkStart();
     else if (a === "next") mkShowGroup(mk.gi + 1, 1);
     else if (a === "prev") mkShowGroup(Math.max(0, (mk.gi < 0 ? mk.groups.length : mk.gi) - 1), -1);
@@ -2913,7 +3091,7 @@
   const fmNote = (ok, o) => ok ? fmHit(o.kind, o.bid, o.ref, o.answer) : fmMiss(o);
   // Mock Test parts become mistakes of the matching kind, so they can be practised in the games.
   function fmFromMock(g, it, r) {
-    const bid = g.bid; let o = null;
+    let bid = g.bid, o = null;
     if (it.kind === "who") o = { kind: "quote", cid: it.x.c, ref: it.x.q };
     else if (it.kind === "short") o = { kind: "recall", cid: it.x.c, ref: it.x.q };
     else if (it.kind === "reason") o = { kind: "reason", cid: it.x.c, ref: it.x.q };
@@ -2921,6 +3099,9 @@
     else if (it.kind === "tick") o = { kind: "tick", cid: it.c.id, ref: it.c.id + ":" + it.opts.map((x) => x.t).sort().join("|"), prompt: "Tick the correct options: " + it.c.title,
       opts: it.opts.map((x) => (x.right ? { t: x.t, ok: !!x.ok, right: x.right } : { t: x.t, ok: !!x.ok })) };
     else if (it.kind === "points") { const a = mk.ans[it.id] || {}, c = it.opts.find((z) => z.id === a.pick) || it.opts[0]; o = { kind: "points", cid: c.id, ref: c.id, prompt: "Write five main points: " + c.title }; }
+    else if (it.kind === "note") { const a = mk.ans[it.id] || {}, c = it.opts.find((z) => z.id === a.pick) || it.opts[0]; o = { kind: "points", cid: c.id, ref: c.id, prompt: "Write five main points: " + c.title }; }
+    else if (it.kind === "essay") { const a = mk.ans[it.id] || {}, c = it.opts.find((z) => z.bid + "/" + z.id === a.pick); if (!c) return;
+      bid = c.bid; o = { kind: "points", cid: c.id, ref: c.id, prompt: "Write five main points: " + c.title }; }
     if (!o) return;
     const ok = r.mark >= r.max;
     const lines = (t) => it.kind === "tick" ? String(t || "").split(" | ").join("\n") : t;
@@ -3237,13 +3418,6 @@
         ${stepper("sGoalOut")}
       </section>
 
-      <section class="card group">
-        <h2>Reminders</h2>
-        ${sw("sRemind", state.reminder.enabled, "Daily reading reminder", "Applies to all your devices")}
-        ${state.reminder.enabled ? `<div class="row"><label class="row-title" for="sTime">Time</label>
-          <input id="sTime" class="time small" type="time" step="300" value="${esc(state.reminder.time)}"></div>
-          ${sw("sDevice", devicePush(), "Notifications on this device", "Choose which devices get reminders")}` : ""}
-      </section>
 
       <section class="card group">
         <h2>Account</h2>
@@ -3272,10 +3446,14 @@
   sb.addEventListener("change", (e) => {
     const t = e.target;
     if (t.id === "sExam") {
-      state.examId = t.value; state.finishedBookIds = []; state.readingBookIds = []; state.started = false;
-      // Chapter progress is kept per book, so switching back to an exam keeps its history.
-      state.currentBookId = firstBook() ? firstBook().id : null;
-      toast("Exam changed. You\u2019ll start with " + (firstBook() ? firstBook().title : "the first book") + ".");
+      // Chapter progress, book statuses, Brain Dumps, mock tests and Focus Mode are all kept per book,
+      // so switching to another exam and back keeps everything.
+      state.examId = t.value;
+      const rd = inExam(state.readingBookIds), fin = inExam(state.finishedBookIds);
+      state.started = rd.length + fin.length > 0;
+      const nb = book(rd[0]) || (state.started ? books().find((x) => !fin.includes(x.id)) : firstBook()) || null;
+      state.currentBookId = nb ? nb.id : null;
+      toast(state.started ? "Exam changed. Your progress for this exam is still here." : "Exam changed. You\u2019ll start with " + (firstBook() ? firstBook().title : "the first book") + ".");
 save(); applyBook(); renderSettings(); return;
     }
     if (t.id === "sBook") {
@@ -3292,7 +3470,7 @@ save(); applyBook(); renderSettings(); return;
       const keep = state.currentBookId;
       setStatus(b.dataset.book, b.dataset.st);
       if (!state.currentBookId && keep && state.readingBookIds.includes(keep)) state.currentBookId = keep;
-      if (state.readingBookIds.length || state.finishedBookIds.length) state.started = true;
+      if (inExam(state.readingBookIds).length || inExam(state.finishedBookIds).length) state.started = true;
       save(); renderSettings();
       return;
     }

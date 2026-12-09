@@ -13,11 +13,11 @@ window.SSP_CONTENT["prarambh-3"] = {
       "Dhruv, Prahlad and Mirabai worshipped God in childhood. Good habits must be formed in childhood, so let us think about God from right now."
     ]},
     { id: "c2", n: 2, page: 2, title: "Dhun: Chanting God’s Holy Name", summary: [
-      "Sage Valmiki, author of the Ramayan, was once a dacoit, but became a great sadhu by constantly chanting the name of Bhagwan Shri Ram.",
-      "Ajamil, a shameless sinner with four sons, refused to chant God’s name because he did not believe in God, so Naradji cleverly named his youngest son Narayan. On his deathbed Ajamil called out “Narayan! Narayan!” and the servants of Yama disappeared in panic.",
-      "Even the king’s soldiers were afraid of the dacoit Joban Pagi, but Bhagwan Swaminarayan changed his character, gave him a rosary and asked him to chant the name of God. We too can change our irreligious thoughts and habits by devotion, chanting God’s name or prayer.",
-      "To pray, sit cross-legged and erect with eyes closed, concentrate on God and our guru, and chant: Swami ane Narayan, Akshar ane Purushottam, Atma ane Paramatma, Brahma ane Parabrahma.",
-      "In each pair, the first word (Swami, Akshar, Atma, Brahma) refers to Gunatitanand Swami, and the second (Narayan, Purushottam, Paramatma, Parabrahma) refers to Sahajanand Swami. We worship God together with his ideal devotee: Swami and Narayan. God is Sahajanand Swami (Bhagwan Swaminarayan); his ideal disciple is Gunatitanand Swami.",
+      "Sage Valmiki, author of the Ramayan, was once a dacoit but became a great sadhu by chanting the name of Bhagwan Shri Ram.",
+      "Naradji named the sinner Ajamil’s youngest son Narayan. On his deathbed Ajamil called out “Narayan! Narayan!” and the servants of Yama fled.",
+      "Bhagwan Swaminarayan changed the dacoit Joban Pagi, gave him a rosary and asked him to chant the name of God. We too can change our bad habits by devotion and chanting.",
+      "To pray, sit cross-legged and upright with eyes closed, think of God and our guru, and chant: Swami ane Narayan, Akshar ane Purushottam, Atma ane Paramatma, Brahma ane Parabrahma.",
+      "In each pair, the first word refers to Gunatitanand Swami and the second to Sahajanand Swami (Bhagwan Swaminarayan): we worship God together with his ideal devotee.",
       "Our guru is Mahant Swami Maharaj (Swami Keshavjivandasji). The guru parampara before him: Pramukh Swami Maharaj (Swami Narayanswarupdasji), Yogiji Maharaj (Swami Jnanjivandasji), Shastriji Maharaj (Swami Yagnapurushdasji), Bhagatji Maharaj (Pragji Bhakta) and Aksharbrahma Gunatitanand Swami."
     ]},
     { id: "c3", n: 3, page: 4, title: "Prarthana: Prayer to God", summary: [
@@ -28,30 +28,27 @@ window.SSP_CONTENT["prarambh-3"] = {
       "We sing the virtues of Shastriji Maharaj, Yogiji Maharaj, Pramukh Swami Maharaj and Mahant Swami Maharaj, and bow at his lotus feet."
     ]},
     { id: "c4", n: 4, page: 6, title: "Parabrahma Purushottam Bhagwan Swaminarayan", summary: [
-      "Sahajanand Swami was born on 3 April 1781 (Chaitra sud 9, Samvat 1837) in Chhapaiya, near Ayodhya. His childhood name was Ghanshyam; his parents were Dharmadev and Bhaktimata, and his brothers Rampratapbhai (elder) and Ichharambhai (younger).",
-      "At 10, in Kashi, he defeated the learned pundits in a debate on philosophy.",
-      "After his parents passed away, he renounced the world at 11 and was called Nilkanth Varni. He granted salvation to 900,000 rishis in the Himalayas and learnt Ashtanga Yoga from Gopal Yogi.",
-      "At Ramanand Swami’s ashram in Loj, he asked Muktanand Swami five questions on jiva, ishwar, maya, Brahma and Parabrahma, and stayed.",
-      "In Piplana, Ramanand Swami said, “I am just a drum-beater, but the lead player is this Nilkanth Brahmachari,” gave him diksha, named him Sahajanand Swami and appointed him his successor.",
-      "He asked his guru for two boons: to suffer the sting of millions of scorpions in place of a devotee’s one, and to take the begging bowl in place of any devotee.",
-      "After Ramanand Swami passed away, he introduced the ‘Swaminarayan’ mantra. He granted samadhi, and in a single night initiated 500 paramhansas.",
-      "He started charity kitchens in famine, dug wells and tanks, stopped animal sacrifices (ahimsak yagnas) and vile customs, and arranged for women to be educated.",
-      "He inspired six mandirs in Gujarat, gave the Shikshapatri, and told followers to go to Junagadh for a month every year to hear Gunatitanand Swami and to honour the commands of Gopalanand Swami.",
-      "He established centres in Vartal and Ahmedabad, installed his own murti in Vartal, and spent 25 years in Gadhada in the darbar of Dada Khachar.",
-      "He returned to Akshardham on 1 June 1830 (Jeth sud 10, Samvat 1886). A mandir stands over his memorial shrine in Lakshmi Vadi, Gadhada."
+      "Sahajanand Swami was born on 3 April 1781 (Chaitra sud 9, Samvat 1837) in Chhapaiya, near Ayodhya. His childhood name was Ghanshyam; his parents were Dharmadev and Bhaktimata.",
+      "At 10, in Kashi, he defeated the pundits in a debate. After his parents passed away, he renounced the world at 11 and was called Nilkanth Varni.",
+      "At Ramanand Swami’s ashram in Loj, he asked Muktanand Swami five questions and stayed.",
+      "In Piplana, Ramanand Swami gave him diksha, named him Sahajanand Swami and appointed him his successor. He asked his guru for two boons: to suffer the sting of millions of scorpions in place of a devotee’s one, and to take the begging bowl in place of any devotee.",
+      "He introduced the ‘Swaminarayan’ mantra and initiated 500 paramhansas in a single night. He started charity kitchens, dug wells and tanks, stopped animal sacrifices and vile customs, and arranged for women to be educated.",
+      "He inspired six mandirs in Gujarat, gave the Shikshapatri, and told followers to go to Junagadh for a month every year to hear Gunatitanand Swami.",
+      "He set up centres in Vartal and Ahmedabad, installed his own murti in Vartal, and spent 25 years in Gadhada in the darbar of Dada Khachar.",
+      "He returned to Akshardham on 1 June 1830 (Jeth sud 10, Samvat 1886)."
     ]},
     { id: "c5", n: 5, page: 9, title: "Daily Puja", summary: [
-      "Just as we eat, bathe and sleep every day, we should worship God every day. Perform puja every morning after bathing, before eating anything or even drinking water. King Ambrish spent hours on his puja despite his busy schedule.",
+      "Worship God every day, just as we eat and sleep every day. Do puja every morning after bathing, before eating anything or even drinking water.",
       "Have your own puja set (worship before a ghar mandir is not daily personal puja), concentrate without talking, and take your puja with you when away from home.",
-      "Preparations: bathe, wear a dhoti and upper cloth, lengho and jabbho or washed clothes, sit on an asan facing north or east, and lay another asan for the murtis, Shikshapatri, Satsang Diksha, mala, gaumukhi and tilak-chandlo set.",
-      "Tilak-chandlo: females apply a kumkum chandlo; males apply a sandalwood tilak with a red kumkum chandlo in the middle, and a tilak-chandlo on both upper arms and the chest.",
+      "Preparations: bathe, wear a dhoti and upper cloth, lengho and jabbho, or washed clothes, and sit on an asan facing north or east, with another asan for the murtis and puja items.",
+      "Tilak-chandlo: females apply a kumkum chandlo; males apply a sandalwood tilak with a red kumkum chandlo, also on both upper arms and the chest.",
       "Dhyan: sit upright in padmasan or siddhasan, do pranayam, contemplate “I am atma, I am not this body”, recite ‘Aksharam aham, Purushottam dãsosmi’ and perform mansi puja.",
-      "Ahvan: lay out the murtis, touching each to both eyes and heart, and recite the Ahvan Mantra “Uttishtha Sahajãnanda…” asking Sahajanand Shri Hari, Purushottam, and the Aksharbrahma Gunatit gurus to come forth from my atma and accept my puja.",
-      "Mantra jap: turn at least five malas chanting ‘Swaminarayan’, starting from the largest bead (mer), preferably in a gaumukhi. Tapni mala: stand on one leg, hold up both hands and turn one mala, thinking of Nilkanth Varni.",
-      "Pradakshina: walk clockwise around the puja 11 times. Dandvat: dandvats symbolize total surrender to God. Males perform five sashtang dandvats (touching eight parts to the ground: head, chest, nose, arms, legs, sight, speech and mind), females five panchang pranams, plus a sixth asking forgiveness for mistakes.",
-      "Prarthana: offer a thal in mansi, then pray “He Mahãrãj! He Swãmi!…” for protection from maya, the indriyas and antahkaran and all kusang, for divyabhav, nirdosh buddhi and attachment to him and his devotees, and for strength to observe his commands. Many also pray for Mahant Swami Maharaj’s good health.",
-      "Thank God and gurus and ask forgiveness for mistakes in puja. Recite the Punaragaman Mantra asking Purushottam Narayan together with Aksharbrahma to reside within your atma, pick up the murtis, and read five verses from the Shikshapatri and five from the Satsang Diksha.",
-      "After puja, pack it away neatly, do darshan in the ghar mandir, bow to your parents with panchang pranam and greet everyone with ‘Jay Swaminarayan’."
+      "Ahvan: lay out the murtis, touching each to both eyes and heart, and recite the Ahvan Mantra inviting God and the gurus to come forth from my atma and accept my puja.",
+      "Mantra jap: turn at least five malas chanting ‘Swaminarayan’, starting from the largest bead (mer). Tapni mala: stand on one leg, hold up both hands and turn one mala, thinking of Nilkanth Varni.",
+      "Pradakshina: walk clockwise around the puja 11 times. Dandvat (total surrender to God): males perform five sashtang dandvats and females five panchang pranams, plus a sixth asking forgiveness for mistakes.",
+      "Prarthana: offer a thal in mansi, then pray for protection from maya and all kusang, for divyabhav and nirdosh buddhi, and for strength to observe his commands. Many also pray for Mahant Swami Maharaj’s good health.",
+      "Thank God and gurus, ask forgiveness for mistakes, recite the Punaragaman Mantra asking God to reside within your atma, pick up the murtis, and read five verses each from the Shikshapatri and the Satsang Diksha.",
+      "Afterwards, pack the puja away neatly, do darshan in the ghar mandir, bow to your parents and greet everyone with ‘Jay Swaminarayan’."
     ]},
     { id: "c6", n: 6, page: 16, title: "Brave Child Devotee", summary: [
       "In the district of Jamnagar, a farmer’s young son accepted the vows of Satsang (panch vartman), prayed daily, did puja, applied tilak-chandlo and visited the mandir.",
@@ -76,18 +73,17 @@ window.SSP_CONTENT["prarambh-3"] = {
       "The tiger lifted its paw, then dropped it, fell at his feet, and slowly disappeared into the forest. Shriji Maharaj protected him."
     ]},
     { id: "c9", n: 9, page: 21, title: "Arti", summary: [
-      "Ramanand Swami was the guru of both Shriji Maharaj and Muktanand Swami. Before passing away he declared Shriji Maharaj his successor, but Muktanand Swami remained very sad.",
-      "In the village of Kalvani, on the way to bathe in the river, Muktanand Swami had darshan of Ramanand Swami in a flash of light.",
-      "Ramanand Swami said, “Had I not told you that I was merely a drum-beater, and the master player would arrive? Shriji Maharaj is the real star. Accept him as your guru.”",
+      "Ramanand Swami, guru of both Shriji Maharaj and Muktanand Swami, declared Shriji Maharaj his successor, but Muktanand Swami remained very sad.",
+      "In Kalvani, Muktanand Swami had darshan of Ramanand Swami in a flash of light. Ramanand Swami reminded him that he was merely a drum-beater and said, “Shriji Maharaj is the real star. Accept him as your guru.”",
       "Muktanand Swami garlanded Shriji Maharaj, proclaimed, “You are God in the form of a sadguru,” and performed arti, instantly composing “Jay Sadguru Swãmi…”.",
-      "In it he praises Sahajanand Swami as kind and all-powerful, born in a Brahmin family, eternal, with all the holy places at his feet. Whoever has darshan of this pragat Purushottam is freed from kal and karma, with their family. He has made ultimate mukti easily accessible to all.",
-      "Mahant Swami Maharaj had a new arti about Akshar-Purushottam Maharaj, “Jay Swãminãrãyan, Jay Akshar-Purushottam…”, composed by Bhadreshdas Swami and other scholar swamis. It was adopted for daily recital during Pramukh Swami Maharaj’s birth celebrations in 2018.",
-      "In the new arti, Purushottam Parabrahma is Shri Hari Sahajanand and the eternal Aksharbrahma is Swami Gunatitanand. Bhagwan Swaminarayan is always manifest, the all-doer, bestower of ultimate liberation, establisher of ekantik dharma and protector of bhakti. The doctrine propagated by Yagnapurush (Shastriji Maharaj) bestows ultimate happiness.",
+      "The arti praises Sahajanand Swami as kind, all-powerful and eternal: whoever has his darshan is freed from kal and karma, with their family, and gains ultimate mukti.",
+      "Mahant Swami Maharaj had a new arti, “Jay Swãminãrãyan, Jay Akshar-Purushottam…”, composed by Bhadreshdas Swami and other scholar swamis; it was adopted during Pramukh Swami Maharaj’s birth celebrations in 2018.",
+      "In it, Purushottam Parabrahma is Shri Hari Sahajanand and the eternal Aksharbrahma is Swami Gunatitanand, and the doctrine propagated by Yagnapurush (Shastriji Maharaj) bestows ultimate happiness.",
       "After arti, offer prostrations and recite the stuti shlokas in praise of God and the gurus.",
-      "Stuti: Bhagwan Shri Swaminarayan transcends even Akshar, is the all-doer and ocean of compassion, removes all sorrows and bestows bliss. Aksharbrahma Gunatitanand Swami is the divine abode Akshardham and elevates one to the brahmic state.",
-      "Stuti: Pragji Bhakta (Bhagatji Maharaj) instantly complies with all commands and is free of flaws. Shastri Yagnapurushdas (Shastriji Maharaj) created grand mandirs for the pure upasana, established the BAPS Sanstha, and was fearless and tolerated great hardships.",
-      "Stuti: Yogiji Maharaj (Jnanjivandas) has nectar-like speech and a divine laugh. Pramukh Swami Maharaj (Narayanswarupdas) spread Vedic dharma and Satsang throughout the world and grants moksha. Mahant Swami Maharaj (Keshavjivandas) has a divine, serene face, eyes that shower compassion, and sees divinity in all.",
-      "Perform arti by moving a lighted lamp clockwise in the right hand and ringing a small bell with the left. All family members should perform arti together in the ghar mandir every morning and evening."
+      "Stuti: Bhagwan Shri Swaminarayan is the all-doer and ocean of compassion; Aksharbrahma Gunatitanand Swami is the divine abode Akshardham and elevates one to the brahmic state.",
+      "Pragji Bhakta (Bhagatji Maharaj) instantly complies with all commands and is free of flaws; Shastriji Maharaj built grand mandirs and established the BAPS Sanstha.",
+      "Yogiji Maharaj has nectar-like speech and a divine laugh; Pramukh Swami Maharaj spread Satsang throughout the world; Mahant Swami Maharaj (Keshavjivandas) sees divinity in all.",
+      "Perform arti by moving a lighted lamp clockwise in the right hand and ringing a small bell with the left, with the whole family together in the ghar mandir every morning and evening."
     ]},
     { id: "c10", n: 10, page: 29, title: "Brave Bhaguji", summary: [
       "Bhaguji, a personal attendant of Bhagwan Swaminarayan, had forsaken his home, village and wealth. Despite his small stature he guarded Dada Khachar’s fields, and even hardened robbers feared him.",
@@ -128,26 +124,24 @@ window.SSP_CONTENT["prarambh-3"] = {
       "At the end of her life, Maharaj appeared with the same babul stick in his hand, and she was transported to Akshardham."
     ]},
     { id: "c15", n: 15, page: 38, title: "Aksharbrahma Gunatitanand Swami", summary: [
-      "Near the port of Jodia in Kathiawad is the village of Bhadra, by the River Und. There lived the Brahmin Bholanath Sharma and his wife Sakarbai, followers of Atmanand Swami, who blessed them that Aksharbrahma would be born as their son.",
-      "A son was born on 28 September 1784 (Sharad Purnima [Aso sud 15], Samvat 1841). Ramanand Swami named him Mulji.",
-      "At four, Mulji said, “When I drink milk, Thakorji also drinks along with me,” and Sakarbai saw a thin white line on the lips of the murti.",
-      "He asked his mother to sing sacred thread songs because Lord Ghanshyam was being given the sacred thread in Ayodhya. Rocking his brother Sundarji’s cradle, he said they would both become sadhus. He received the sacred thread at eight.",
+      "In Bhadra, near Jodia by the River Und, Bholanath Sharma and Sakarbai had a son on 28 September 1784 (Sharad Purnima [Aso sud 15], Samvat 1841), as Atmanand Swami had blessed. Ramanand Swami named him Mulji.",
+      "At four, Mulji said Thakorji drank milk along with him. He asked for sacred thread songs because Lord Ghanshyam was being given the sacred thread in Ayodhya, and, rocking his brother Sundarji’s cradle, said they would both become sadhus.",
       "Bhagwan Swaminarayan appeared while Mulji was watering sugarcane: “What have you come to do and what are you doing?” Mulji renounced Bhadra.",
       "On 20 January 1810 (Posh sud Punam, Samvat 1866), at a yagna in Dabhan, Bhagwan Swaminarayan initiated him and named him Gunatitanand Swami.",
       "Construction of the Junagadh mandir began on 10 May 1826 (Vaishakh sud 3, Samvat 1882). In Gadhada on 11 April 1827 (Chaitri Punam, Samvat 1883), Bhagwan Swaminarayan put his own garland on him and appointed him mahant of Junagadh.",
       "Called to Gadhpur before Maharaj returned to Akshardham, he walked 60 miles a day. Maharaj told all followers to visit Junagadh every year to hear his discourses for at least a month.",
-      "After Maharaj returned to Akshardham on 1 June 1830 (Jeth sud 10, Samvat 1886), Gunatitanand Swami fainted on seeing green grass by a stream. Maharaj appeared: “Swami, I have not gone away! I dwell in you eternally.”",
-      "In Junagadh he completed the mandir, built a dharmashala, swept the precincts, ate simple food, walked barefoot and bathed in cold water. The Muslim king and Nagar Brahmins revered him.",
-      "Bhagatji Maharaj (guru of Shastriji Maharaj), Jaga Bhakta, Balmukunddasji, Yogeshwardasji and Raghuvirji Maharaj were his followers. His discourses are compiled as Swamini Vato.",
-      "After 40 years in Junagadh he went to Gondal and passed away on 11 October 1867 CE (Ashwin sud 12, Samvat 1924). His cremation shrine is the Akshar Deri, and the mandir over it is ‘Akshar Mandir’."
+      "After Maharaj returned to Akshardham on 1 June 1830 (Jeth sud 10, Samvat 1886), Gunatitanand Swami fainted on seeing green grass. Maharaj appeared: “Swami, I have not gone away! I dwell in you eternally.”",
+      "In Junagadh he completed the mandir, built a dharmashala and swept the precincts, and ate simple food, walked barefoot and bathed in cold water. The Muslim king and Nagar Brahmins revered him.",
+      "His followers included Bhagatji Maharaj, Jaga Bhakta, Balmukunddasji, Yogeshwardasji and Raghuvirji Maharaj. His discourses are compiled as Swamini Vato.",
+      "After 40 years in Junagadh he went to Gondal and passed away on 11 October 1867 CE (Ashwin sud 12, Samvat 1924). His cremation shrine is the Akshar Deri, with the Akshar Mandir over it."
     ]},
     { id: "c16", n: 16, page: 43, title: "Swamini Vato: Gunatitanand Swami’s Talks", summary: [
-      "Gunatitanand Swami asked Bhagwan Swaminarayan whether he should mainly meditate, serve, preach or behave as atmarup. Maharaj replied, “You should preach and give discourses.” His knowledge is called ‘Gunatit Jnan’.",
-      "Vat 1 (1.153): no mantra is as powerful as the Swaminarayan mantra; it neutralizes even a black cobra’s poison and frees one from kal, karma and maya. When a snake bit Yogiji Maharaj in Gondal, Shastriji Maharaj refused the doctor and had everyone chant the mantra at the Akshar Deri; after about 12 hours the poison subsided, though the tip of his left index finger stayed slightly bent.",
-      "Vat 2 (1.276): if someone remembers God, Swami will arrange for their seva, clothes and food. In Chalala, Balmukunddas Swami and the disciples chanted instead of cooking, and exactly at 12 noon a devotee with a bridegroom party going to Amreli arrived with food.",
-      "Vat 3 (1.14): spoil ten million tasks but improve your moksha. A forgetful Patel bought everything on the villagers’ lists but forgot his own family’s things; we must not forget our own moksha.",
-      "Vat 4 (1.22): God protects his devotees as eyelids protect the eyes, hands the neck, a mother her child and a king his subjects. Vasur Khachar of Bhoyra threatened to break Naja Bhakta’s kneecaps unless his God came; Maharaj came from Visnagar, walking over a flooded river near Vadhwan, showed the chieftain Hell in samadhi, and made him a satsangi.",
-      "Vat 5 (4.123): some are controlled by the mind and some control the mind. A Koli boy in Gadhada resisted eating the pumpkin he had chosen for Maharaj; Maharaj gave him 5 kg of sugar crystals for his self-control, but told a greedy Bania with a cartful of pumpkins to throw them in the river."
+      "Bhagwan Swaminarayan told Gunatitanand Swami to preach and give discourses. His knowledge is called ‘Gunatit Jnan’.",
+      "Vat 1 (1.153): no mantra is as powerful as the Swaminarayan mantra; it neutralizes even a black cobra’s poison. When a snake bit Yogiji Maharaj in Gondal, Shastriji Maharaj had everyone chant the mantra at the Akshar Deri, and after about 12 hours the poison subsided.",
+      "Vat 2 (1.276): if someone remembers God, Swami will arrange for their seva, clothes and food. In Chalala, Balmukunddas Swami and the disciples chanted instead of cooking, and at 12 noon a devotee with a bridegroom party going to Amreli arrived with food.",
+      "Vat 3 (1.14): spoil ten million tasks but improve your moksha. Like the forgetful Patel who bought the villagers’ things but forgot his own family’s, we must not forget our own moksha.",
+      "Vat 4 (1.22): God protects his devotees as eyelids protect the eyes. When Vasur Khachar threatened to break Naja Bhakta’s kneecaps unless his God came, Maharaj came, walking over a flooded river, showed him Hell in samadhi and made him a satsangi.",
+      "Vat 5 (4.123): some are controlled by the mind and some control the mind. A Koli boy who resisted eating the pumpkin he had chosen for Maharaj got 5 kg of sugar crystals, but a greedy Bania was told to throw his cartful of pumpkins in the river."
     ]},
     { id: "c17", n: 17, page: 52, title: "Shastriji Maharaj", summary: [
       "Shastriji Maharaj, guru of Yogiji Maharaj and Pramukh Swami Maharaj, was born on 31 January 1865 CE (Vasant Panchami [Maha sud 5], V.S. 1921) in Mahelav. His parents were Dhoribhai and Hetba, and as a child he was called Dungar Bhakta.",
@@ -167,13 +161,13 @@ window.SSP_CONTENT["prarambh-3"] = {
       "Dos: always tell the truth, respect parents and elders, perform puja daily, apply tilak and chandlo, be studious, attend Bal-Balika Mandal assemblies, visit the mandir and obey our guru."
     ]},
     { id: "c19", n: 19, page: 56, title: "Punja Dodia", summary: [
-      "Punja Dodia, a Rajput of Panvi, was about to plunge into the sea at Nana Gopnath, clinging to a murti of Shivji, when a divine voice said Bhagwan Swaminarayan had manifested and he would meet his sadhus.",
-      "On the way to his field he met Krupanand Swami and Gunatitanand Swami, fed them, and became a staunch satsangi. He also inspired his daughter and her husband.",
-      "Told by Gangaram Dave that Maharaj was in Kariyani, he sent his plough home and ran there, then after Maharaj towards Sarangpur.",
-      "While Maharaj rested under a tree between Sajeli and Vajeli, Naja Jogia’s water did not quench his thirst. He climbed the tree, saw Punja running, ran to him with cold water and said, “Now my thirst is quenched.”",
-      "Punja brought fresh, soft, thornless grass for Maharaj’s mare, Manki, believing her a mukta.",
-      "On the day Maharaj passed away, Punja was bringing grass to Gadhada. Hearing the news from Bhaguji, he fell unconscious for three hours, and afterwards lost all taste for food and water.",
-      "He told Gopalanand Swami that, if this was by Maharaj’s grace, Maharaj would take him to his abode on the 13th day. On the 13th day he collapsed after his duties, and Bhagwan Swaminarayan took his atma to Akshardham."
+      "Punja Dodia of Panvi was about to plunge into the sea at Nana Gopnath, clinging to a murti of Shivji, when a divine voice said Bhagwan Swaminarayan had manifested and he would meet his sadhus.",
+      "He met Krupanand Swami and Gunatitanand Swami, fed them and became a staunch satsangi.",
+      "Told by Gangaram Dave that Maharaj was in Kariyani, he sent his plough home and ran after Maharaj towards Sarangpur.",
+      "Resting under a tree between Sajeli and Vajeli, Maharaj found that Naja Jogia’s water did not quench his thirst. Seeing Punja running, he ran to him with cold water and said, “Now my thirst is quenched.”",
+      "Punja brought soft, thornless grass for Maharaj’s mare, Manki, believing her a mukta.",
+      "When Bhaguji told him Maharaj had passed away, Punja fell unconscious for three hours and afterwards lost all taste for food and water.",
+      "He told Gopalanand Swami that Maharaj would take him on the 13th day, and on the 13th day Bhagwan Swaminarayan took his atma to Akshardham."
     ]},
     { id: "c20", n: 20, page: 59, title: "Nath Bhakta", summary: [
       "Nath Bhakta of Vadodara, a Kachhiya Patel, presented skilfully woven clothes to Bhagwan Swaminarayan and spent what he earned selling vegetables on food for Maharaj and his sadhus.",
@@ -191,12 +185,12 @@ window.SSP_CONTENT["prarambh-3"] = {
       "Queue for water, drink without the glass touching your lips, tidy up yourself, and say “Jay Swaminarayan” to everybody before going home."
     ]},
     { id: "c22", n: 22, page: 62, title: "Vajiba of Vijapur", summary: [
-      "Vajiba of Vijapur, of the Sathwara caste, served all sadhus and ascetics, even offering intoxicants, as she believed them all men of God.",
-      "Ramdas Swami, a paramhansa of Bhagwan Swaminarayan, stayed 12 days and spoke to her husband about the true sadhu and Shriji Maharaj’s glory. Both became satsangis, and Vajiba stopped sheltering sadhus who took intoxicants.",
-      "To test her faith, Shriji Maharaj came with Mulji Brahmachari as pilgrims. Vajiba refused them lodging and advised them to seek refuge at the feet of Bhagwan Swaminarayan.",
-      "When Maharaj, still in disguise, said Swaminarayan was a hypocrite, Vajiba said she would follow Bhagwan Swaminarayan even if it cost her life, and her husband also rebuked him.",
-      "Maharaj asked for the painted cot in the back room and the brand new mattress in the middle of the pile, surprising her with his knowledge.",
-      "He stretched his legs to touch the pipal tree and divine light radiated from the big toe of his right foot, but Vajiba thought none could equal her Bhagwan Swaminarayan.",
+      "Vajiba of Vijapur, of the Sathwara caste, served all sadhus and ascetics, even offering them intoxicants.",
+      "After Ramdas Swami stayed 12 days and spoke of Shriji Maharaj’s glory, Vajiba and her husband became satsangis, and she stopped sheltering sadhus who took intoxicants.",
+      "To test her faith, Shriji Maharaj came with Mulji Brahmachari as pilgrims. Vajiba refused them lodging and told them to seek refuge at the feet of Bhagwan Swaminarayan.",
+      "When Maharaj, in disguise, called Swaminarayan a hypocrite, Vajiba said she would follow Bhagwan Swaminarayan even if it cost her life.",
+      "Maharaj asked for the painted cot in the back room and the brand new mattress in the middle of the pile.",
+      "He stretched his legs to touch the pipal tree and divine light shone from the big toe of his right foot, but Vajiba thought none could equal her Bhagwan Swaminarayan.",
       "In Gadhada, Maharaj showed her the feet that had touched the pipal tree and said, “You are my true devotee, so I came only to test your faith in me. And you passed the test.”"
     ]},
     { id: "c23", n: 23, page: 65, title: "Kirtan", summary: [

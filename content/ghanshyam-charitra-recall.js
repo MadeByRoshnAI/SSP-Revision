@@ -118,7 +118,7 @@
     { c: "c22", q: "Which thigh did the broken branch pierce?", a: "His right thigh.", p: [P("his right thigh", "right")], w: [W("It was Ghanshyam’s right thigh.", "left")] },
     { c: "c22", q: "Who bandaged Ghanshyam’s wound?", a: "Ashwini Kumar, the physician of the devas.", p: [P("Ashwini Kumar", "ashwini", "ashvini")] },
     { c: "c22", q: "Which friend ran to call Rampratapbhai?", a: "Sukhanandan.", p: [P("Sukhanandan", "sukhanandan")] },
-    { c: "c22", q: "What do the words ‘Khampa’ and ‘Talavdi’ mean?", a: "Khampa means ‘broken branch’ and Talavadi means ‘pond’.", p: [P("Khampa means broken branch", "broken branch", "branch"), P("Talavdi means pond", "pond", "lake")] },
+    { c: "c22", q: "What do the words ‘Khampa’ and ‘Talavdi’ mean?", a: "Khampa means ‘broken branch’ and Talavdi means ‘pond’.", p: [P("Khampa means broken branch", "broken branch", "branch"), P("Talavdi means pond", "pond", "lake")] },
     /* 23. Sixteen Signs of God */
     { c: "c23", q: "In which village did the murti of Thakorji garland Ghanshyam?", a: "Gunda.", p: [P("Gunda", "gunda")] },
     { c: "c23", q: "Which king tested Ghanshyam?", a: "King Gumansinh.", p: [P("King Gumansinh", "gumansinh", "guman")] },
